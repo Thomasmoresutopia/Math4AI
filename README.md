@@ -38,6 +38,18 @@ S'y ajoutent un **lexique** de notions et de symboles, huit **succès** et une b
 
 Produit scalaire et similarité cosinus, transformations par matrices, tangente et dérivée, descente de gradient sur un paysage de perte, théorème de Bayes, loi normale, fonctions d'activation, entraînement d'un neurone, softmax et température, petit réseau de neurones qui apprend XOR, cercle et spirale, mécanisme d'attention, et un mini modèle de langage qui écrit mot par mot.
 
+## Compatibilité
+
+Prévu pour fonctionner sur ordinateur, tablette et téléphone, à la souris, au doigt et au clavier, de 320 px à 2560 px de large.
+
+- **Navigateurs visés :** versions de Chrome, Edge, Firefox, Safari (macOS et iOS), Samsung Internet et Opera sorties depuis environ 2021.
+- **Sur un navigateur plus ancien :** les styles récents (`clamp()`, `min()`, `max()`, `aspect-ratio`, `inset`) ont des valeurs de repli, `ResizeObserver` est remplacé par un écouteur de redimensionnement, et un message invite à mettre à jour le navigateur si l'application ne peut pas démarrer. Sans JavaScript, un message l'indique.
+- **Appareils :** zones sûres des écrans à encoche, cibles tactiles de 44 px minimum, pas de zoom accidentel au double tap, déblocage du son sur iOS.
+- **Accessibilité :** navigation au clavier, focus visible, animations désactivées si le système le demande.
+- **Si le navigateur bloque le stockage ou le son :** le jeu reste jouable, sans sauvegarde ni effets sonores.
+
+Testé avec Chromium, en émulation d'iPhone SE et 13, Pixel 5, Galaxy S9+ et iPad, et sur des largeurs de 320 à 2560 px (aucune erreur, aucun débordement horizontal). Les tests sur de vrais Firefox et Safari restent à faire : les retours sont bienvenus.
+
 ## Détails techniques
 
 - Un seul fichier HTML : HTML, CSS et JavaScript, sans framework ni dépendance.

@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maths de l'IA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a2227;--card:#123c44;--card2:#0b2a30;--line:#1f5660;--bd:#2c7480;--ink:#e9f5f3;--mut:#9ec3c3;--t:#5cd6c9;--tD:#2a8f86;--y:#ffd84a;--yD:#b8941a;--r:#ff7a45;--rD:#b4491f;--ok:#4ade80;--okD:#1f8f4b;--gl:#16424b;--ax:#4d7f87;--hud:#07181c;--band:#0d3238;--px:'Press Start 2P','Courier New',monospace}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+html{scroll-padding-top:84px}
+body{background:var(--bg) linear-gradient(rgba(92,214,201,.05) 1px,transparent 1px) 0 0/32px 32px;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--px);font-weight:400;line-height:1.4;margin:0;overflow-wrap:anywhere}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1100px;margin:0 auto}
+button{font:inherit;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#hudbar{position:sticky;top:0;z-index:30;background:var(--hud);border-bottom:4px solid #041013}
+.hin{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:8px max(5vw,16px)}
+#badge{flex:none;width:48px;height:48px;display:grid;place-items:center;background:var(--y);color:#14161a;border:3px solid #041013;border-radius:6px;box-shadow:inset 0 -5px 0 var(--yD),0 4px 0 #041013;font:400 18px var(--px);text-decoration:none}
+#badge b{font-weight:400}
+#hm{flex:1}
+#lvl{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bar{position:relative;height:18px;margin-top:4px;background:#031014;border:3px solid var(--bd);border-radius:4px;overflow:hidden}
+#bar i{display:block;height:100%;width:0;background:var(--y);box-shadow:inset 0 -4px 0 var(--yD);transition:width .6s steps(10)}
+#bar::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 12px,#031014 12px 14px)}
+.ib{flex:none;width:44px;height:44px;display:grid;place-items:center;background:var(--card);border:3px solid #041013;border-radius:6px;box-shadow:inset 0 -4px 0 #0a2a30,0 4px 0 #041013;color:var(--ink);padding:0}
+.ib:active{transform:translateY(3px);box-shadow:inset 0 -2px 0 #0a2a30,0 1px 0 #041013}
+.btn{font:700 15px/1.25 Inter,sans-serif;border:3px solid #041013;border-radius:6px;padding:11px 16px 14px;min-height:48px;background:var(--t);color:#06242a;box-shadow:inset 0 -5px 0 var(--tD),inset 0 3px 0 rgba(255,255,255,.35),0 5px 0 #041013;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center;transition:transform .08s}
+.btn:hover{background:#7fe6db}
+.btn:active{transform:translateY(3px);box-shadow:inset 0 -2px 0 var(--tD),inset 0 3px 0 rgba(255,255,255,.35),0 2px 0 #041013}
+.btn.ghost{background:var(--card);color:var(--ink);box-shadow:inset 0 -5px 0 #0a2a30,inset 0 3px 0 rgba(255,255,255,.12),0 5px 0 #041013}
+.btn.ghost:hover{background:#17505a}
+.btn.big{font:400 14px/1.4 var(--px);padding:16px 20px 19px}
+.btn svg{flex:none}
+</style>
+<div id="hudbar"><div class="hin">
+<a id="badge" href="#carte" aria-label="Retour à la carte"><b id="lvn">1</b></a>
+<div id="hm"><div id="lvl"></div><div id="bar" role="progressbar" aria-label="Expérience"><i></i></div></div>
+<button class="ib" id="snd" type="button"></button>
+<a class="ib" id="lxl" href="#lexique" aria-label="Lexique"></a>
+</div></div>
+
+<div id="home">
+<style>
+#top{position:relative;overflow:hidden;background:var(--band);border-bottom:4px solid #041013}
+.drift span{position:absolute;bottom:-40px;font:700 30px 'Space Grotesk',sans-serif;color:rgba(92,214,201,.2);animation:dr 10s linear infinite}
+.drift span:nth-child(1){left:5%}.drift span:nth-child(2){left:22%;animation-delay:-3s}.drift span:nth-child(3){left:41%;animation-delay:-6s}.drift span:nth-child(4){left:58%;animation-delay:-1.5s}.drift span:nth-child(5){left:76%;animation-delay:-8s}.drift span:nth-child(6){left:92%;animation-delay:-4.5s}
+@keyframes dr{to{transform:translateY(-520px);opacity:0}}
+.tt{position:relative;display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+#mas{flex:none;animation:hop 1s steps(3) infinite}
+@keyframes hop{50%{transform:translateY(-10px)}}
+#top h1{font-size:clamp(24px,6.6vw,46px);color:var(--y);text-shadow:4px 4px 0 #041013;margin-bottom:14px}
+#top p{max-width:56ch;color:#cfe9e6;font-size:17px;margin:0 0 20px}
+.cta{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}
+.press{font-size:14px;color:var(--mut)}
+.stats{position:relative;display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.stat{display:flex;align-items:center;gap:8px;background:#06181c;border:3px solid #041013;border-radius:6px;padding:8px 12px;font-weight:600;font-size:15px;box-shadow:0 4px 0 #041013}
+.stat b{font:400 13px var(--px);color:var(--y)}
+.wb{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:0 0 14px}
+.wb h2{font-size:clamp(16px,3.8vw,22px);color:var(--y);text-shadow:3px 3px 0 #041013}
+.wb span{color:var(--mut);font-size:15px;flex:1 1 180px}
+.wb b{font:400 13px var(--px);background:#06181c;border:3px solid #041013;border-radius:6px;padding:7px 10px}
+section.w{margin-bottom:40px}
+.wmap{background:#081d21;border:4px solid #041013;border-radius:8px;box-shadow:0 0 0 3px var(--line),0 8px 0 3px #041013;padding:8px 4px}
+.map svg{display:block;width:100%}
+.nd{cursor:pointer;outline:none}
+.nd .nb{transition:transform .12s}
+.nd:hover .nb,.nd:focus-visible .nb{transform:translateY(-5px)}
+.nd:focus-visible rect:nth-of-type(2){stroke:#fff}
+.ring,.hop{animation:pu 1.3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.hop{animation:hop 1s steps(3) infinite}
+@keyframes pu{50%{transform:scale(1.1);opacity:.5}}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px}
+.bdg{display:flex;gap:12px;align-items:center;background:var(--card);border:3px solid #041013;border-radius:6px;padding:12px;box-shadow:0 4px 0 #041013}
+.bdg.off{background:var(--card2);color:var(--mut)}
+.bdg b{display:block;font-size:15px}.bdg small{font-size:13px;color:var(--mut)}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+.how div{background:var(--card);border:3px solid #041013;border-radius:6px;padding:14px;box-shadow:0 4px 0 #041013}
+.how h3{font-size:14px;color:var(--y);margin:10px 0 6px}.how p{margin:0;font-size:15px}
+.how+p{color:var(--mut);margin:14px 0 0;max-width:70ch}
+#home.off{display:none}
+</style>
+<header id="top" class="band">
+<div class="drift" aria-hidden="true"><span>Σ</span><span>∇</span><span>π</span><span>∂</span><span>θ</span><span>eˣ</span></div>
+<div class="in tt"><div id="mas" aria-hidden="true"></div>
+<div><h1>Maths de l'IA</h1>
+<p>Aucune connaissance demandée. Avance de niveau en niveau, relève des quêtes dans des graphiques que tu manipules, bats les boss des quiz et comprends comment fonctionne une IA comme ChatGPT.</p>
+<div class="cta"><button class="btn big" id="go" type="button"></button><span class="press">Tu pars de zéro ? Le monde 1 est fait pour toi.</span></div></div></div>
+<div class="in stats" id="stats"></div>
+</header>
+<main class="band"><div class="in">
+<section class="w"><div class="wb"><h2>Monde 1</h2><span>Fondations : de zéro au niveau lycée</span><b id="w1p"></b></div><div class="wmap"><nav class="map" id="mapF" aria-label="Carte du monde 1"></nav></div></section>
+<section class="w"><div class="wb"><h2>Monde 2</h2><span>Parcours IA : jusqu'au boss final</span><b id="w2p"></b></div><div class="wmap"><nav class="map" id="mapA" aria-label="Carte du monde 2"></nav></div></section>
+<section class="w"><div class="wb"><h2>Succès</h2><span>Débloque-les en jouant</span><b id="bgp"></b></div><div class="badges" id="bdg"></div></section>
+<section class="w"><div class="wb"><h2>Comment jouer</h2></div><div class="how" id="how"></div><p>Étoiles : une pour avoir battu le boss, une pour la moitié des quêtes, une pour toutes les quêtes. Rien n'est verrouillé : le cadenas indique seulement qu'un prérequis conseillé n'est pas encore fini.</p></section>
+<p style="text-align:center"><button class="btn ghost" id="reset" type="button">Effacer la partie</button></p>
+</div></main>
+</div>
+
+<style>
+#view{display:none}
+#view.on{display:block}
+.crumb{display:flex;justify-content:space-between;gap:10px 14px;align-items:center;flex-wrap:wrap;margin-bottom:20px}
+.lvtag{font:400 13px var(--px);color:var(--mut);flex:1;text-align:center}
+.stv{display:inline-flex;gap:4px}
+.lead{font-size:clamp(18px,4.6vw,32px);color:var(--y);text-shadow:3px 3px 0 #041013;margin:0 0 18px}
+.brief{display:flex;gap:14px;align-items:flex-end;margin-bottom:16px}
+.av{flex:none;animation:hop 1.2s steps(3) infinite}
+.bub{position:relative;background:var(--y);color:#14161a;border:3px solid #041013;border-radius:6px;padding:12px 16px 14px;box-shadow:0 5px 0 #041013}
+.bub::before{content:"";position:absolute;left:-14px;bottom:18px;border:7px solid transparent;border-right:8px solid #041013}
+.bub::after{content:"";position:absolute;left:-9px;bottom:20px;border:5px solid transparent;border-right:6px solid var(--y)}
+.bub h3{font-size:13px;margin-bottom:6px}.bub p{margin:0;font-size:17px;max-width:68ch}
+.pre{background:var(--card2);border:3px solid var(--line);border-radius:6px;padding:14px 16px;margin-bottom:28px}
+.pre h3{font-size:13px;color:var(--t);margin-bottom:8px}.pre>p{margin:0 0 12px;color:var(--mut);font-size:15px}
+.prs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
+.prq{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:3px solid #041013;border-radius:6px;padding:10px 12px;font-size:14px;text-decoration:none}
+.prq i{font:400 13px var(--px);font-style:normal;flex:none;width:38px;height:38px;border-radius:4px;display:grid;place-items:center;border:3px solid var(--t);color:var(--t)}
+.prq.d i{background:var(--y);border-color:#041013;color:#14161a}
+.prq b{color:var(--t)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,48px);align-items:start}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.txt p{margin:0 0 .9em;max-width:65ch;font-size:17px}
+.txt h3{font-size:13px;line-height:1.6;color:var(--y);margin:1.6em 0 .7em}
+.txt a{color:var(--t)}
+.kicker{color:var(--mut);font-size:14px}
+.fx{font:500 19px 'Space Grotesk',Inter,sans-serif;background:#06181c;border:3px solid var(--line);border-left:6px solid var(--y);padding:12px 16px;border-radius:4px;margin:0 0 1em;overflow-x:auto;white-space:nowrap}
+.ia{background:var(--card2);border:3px solid var(--t);border-radius:6px;padding:14px 16px;margin-top:1em;font-size:16px}
+.ia b{color:var(--t)}
+.lab{display:grid;gap:18px}
+@media(min-width:861px) and (min-height:900px){.lab{position:sticky;top:84px}}
+.cv{position:relative;width:100%;border-radius:8px;overflow:hidden;background:#071a1e;border:4px solid #041013;box-shadow:0 0 0 3px var(--bd),0 8px 0 3px #041013}
+.cv canvas{display:block;touch-action:none}
+.cv::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(rgba(0,0,0,.1) 0 1px,transparent 1px 3px)}
+.hint{font-size:14px;color:var(--mut);margin:10px 0 0}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px 18px;margin-top:14px}
+.sl{display:flex;flex-direction:column;font-size:14px}
+.sl span{display:flex;justify-content:space-between;gap:8px}
+.sl b{font:400 13px var(--px);color:var(--y)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin:0}
+input[type=range]::-webkit-slider-runnable-track{box-sizing:border-box;height:12px;background:#031014;border:3px solid var(--bd);border-radius:3px}
+input[type=range]::-moz-range-track{box-sizing:border-box;height:12px;background:#031014;border:3px solid var(--bd);border-radius:3px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;box-sizing:border-box;width:20px;height:28px;margin-top:-10px;background:var(--y);border:3px solid #041013;border-radius:3px;box-shadow:inset 0 -5px 0 var(--yD)}
+input[type=range]::-moz-range-thumb{box-sizing:border-box;width:20px;height:28px;background:var(--y);border:3px solid #041013;border-radius:3px;box-shadow:inset 0 -5px 0 var(--yD)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.chip{font:600 15px/1.2 Inter,sans-serif;border:3px solid #041013;background:var(--card);color:var(--ink);border-radius:6px;padding:9px 14px 12px;min-height:46px;box-shadow:inset 0 -4px 0 #0a2a30,0 4px 0 #041013}
+.chip:active{transform:translateY(3px)}
+.chip[aria-pressed=true]{background:var(--t);color:#06242a;box-shadow:inset 0 -4px 0 var(--tD),0 4px 0 #041013}
+.read{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;font-variant-numeric:tabular-nums}
+.read div{font-size:13px;color:var(--mut);background:var(--card2);border:2px solid var(--line);border-radius:4px;padding:6px 10px}
+.read b{display:block;font:700 20px 'Space Grotesk',sans-serif;color:var(--ink)}
+.read .hot b{color:var(--y)}
+.bars{display:grid;gap:8px;margin-top:14px}
+.bars div{display:grid;grid-template-columns:78px minmax(0,1fr) 58px;gap:10px;align-items:center;font-size:14px}
+.bars s{display:block;height:22px;background:#031014;border:2px solid #041013;border-radius:3px;overflow:hidden;text-decoration:none}
+.bars s i{display:block;height:100%;background:var(--t);box-shadow:inset 0 -5px 0 var(--tD);transition:width .2s}
+.bars .tr s i{background:var(--r);box-shadow:inset 0 -5px 0 var(--rD)}
+.bars em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.icons{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:3px;margin-top:14px}
+.icons i{aspect-ratio:1;border-radius:2px}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mut);margin-top:10px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.eq{font:700 clamp(22px,4vw,30px)/1.3 'Space Grotesk',Inter,sans-serif;text-align:center;padding:14px;margin-bottom:12px;background:#06181c;border:3px solid var(--line);border-radius:6px;color:var(--y);overflow-wrap:anywhere}
+.cur{color:var(--t);animation:bl 1s steps(1) infinite}@keyframes bl{50%{opacity:0}}
+.fbar{display:grid;gap:3px;height:44px;margin-top:8px}.fbar i{background:#031014;border-radius:3px}.fbar i.on{background:var(--t);box-shadow:inset 0 -5px 0 var(--tD)}
+.pan{background:var(--card2);border:3px solid var(--line);border-radius:6px;padding:14px 16px;margin-top:12px;min-height:150px}.pan p{margin:0 0 10px}
+.emb{display:grid;gap:6px}.emb div{display:flex;align-items:center;gap:4px;font-size:14px}.emb span{width:76px;flex:none}.emb i{flex:1;height:24px;border-radius:3px;max-width:36px}.emb small{color:var(--mut)}
+.qs{background:var(--card2);border:3px solid var(--line);border-radius:6px;padding:14px}
+.qs h3{font-size:13px;color:var(--t);margin-bottom:10px}
+.qrow{display:flex;gap:12px;align-items:center;padding:10px 4px;border-top:2px dashed var(--line);font-size:15px}
+.qrow:first-of-type{border-top:0}
+.qrow i{flex:none;width:28px;height:28px;font-style:normal;font-weight:700;display:grid;place-items:center;background:#1c4a52;color:#14161a;clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%)}
+.qrow.d i{background:var(--y);animation:spin .6s steps(6)}
+.qrow.d span{color:var(--mut);text-decoration:line-through}
+.qrow small{margin-left:auto;font:400 12px var(--px);color:var(--y);white-space:nowrap;padding-left:6px}
+@keyframes spin{from{transform:scaleX(0)}}
+.box{margin-top:40px}
+.box>h2{font-size:clamp(15px,3.4vw,20px);color:var(--y);text-shadow:3px 3px 0 #041013;margin-bottom:6px}
+.sub{color:var(--mut);font-size:15px;margin:0 0 14px}
+.boss{display:flex;gap:16px;align-items:center;margin-bottom:16px;background:var(--card2);border:3px solid var(--line);border-radius:6px;padding:14px}
+.mon{flex:none;animation:bob 1.2s steps(2) infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.mon.hit{animation:hit .45s steps(6)}
+@keyframes hit{20%{transform:translateX(-10px);opacity:.4}40%{transform:translateX(10px);opacity:1}60%{transform:translateX(-7px);opacity:.4}80%{transform:translateX(7px);opacity:1}}
+.mon.dead{animation:dead .7s steps(7) forwards}
+@keyframes dead{to{transform:translateY(24px) scale(.2);opacity:0}}
+.mon.gone{opacity:.25}
+.bi{flex:1}.bi b{font:400 13px/1.6 var(--px);display:block;margin-bottom:10px}
+.hp{display:flex;gap:4px;max-width:280px}
+.hp i{flex:1;height:18px;background:var(--r);border:3px solid #041013;box-shadow:inset 0 -4px 0 var(--rD)}
+.hp i.off{background:#031014;box-shadow:none}
+.bi small{display:block;margin-top:8px;color:var(--mut);font-size:14px}
+.q{background:var(--card2);border:3px solid var(--line);border-radius:6px;padding:14px;margin-bottom:14px}
+.q p{font-weight:600;margin:0 0 12px;font-size:17px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
+.opt{text-align:left;color:var(--ink);background:var(--card);border:3px solid #041013;border-radius:6px;padding:11px 14px 14px;min-height:52px;box-shadow:inset 0 -4px 0 #0a2a30,0 4px 0 #041013;font-weight:600}
+.opt:hover{background:#17505a}
+.opt:active{transform:translateY(3px)}
+.opt.ok{background:var(--ok);color:#052a14;box-shadow:inset 0 -4px 0 var(--okD),0 4px 0 #041013}
+.opt.no{background:#5a2414;color:#ffd7c6;animation:sh .35s}
+.q.shk{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.ex{font-size:15px;color:var(--mut);margin-top:10px}.ex:empty{display:none}
+.nav2{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;margin-top:34px}
+.intro{position:fixed;left:0;right:0;top:32%;z-index:40;pointer-events:none;background:var(--y);color:#14161a;border-block:4px solid #041013;padding:14px max(5vw,16px);opacity:0;animation:intro 1.3s ease both}
+.intro b{display:block;font:400 13px var(--px)}.intro span{display:block;font:400 clamp(15px,4vw,24px)/1.4 var(--px);margin-top:8px}
+@keyframes intro{0%{transform:translateX(-100%);opacity:1}25%,75%{transform:translateX(0);opacity:1}100%{transform:translateX(100%);opacity:0}}
+#lq{width:100%;font:16px Inter,sans-serif;padding:12px 14px;border-radius:6px;border:3px solid #041013;background:var(--card2);color:var(--ink);min-height:48px;margin-bottom:16px;box-shadow:0 0 0 2px var(--line)}
+.lxh{font-size:14px;color:var(--t);margin:22px 0 12px}
+.lx,.sym{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:10px}
+.lx div,.sym div{background:var(--card);border:3px solid #041013;border-radius:6px;padding:12px 14px;box-shadow:0 4px 0 #041013}
+.lx p{margin:4px 0 6px;font-size:15px}.lx a{color:var(--t);font-size:14px}
+.sym div{display:grid;grid-template-columns:80px minmax(0,1fr);gap:2px 12px;font-size:15px}
+.sym b{grid-row:span 2;font:700 20px 'Space Grotesk',sans-serif;color:var(--y)}.sym small{color:var(--mut);font-size:14px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,160%);z-index:60;display:flex;gap:12px;align-items:center;background:#06181c;color:var(--ink);border:3px solid var(--y);border-radius:6px;box-shadow:0 5px 0 #041013;padding:10px 16px;max-width:calc(100% - 24px);width:max-content;font-size:15px;line-height:1.35;transition:transform .3s steps(6)}
+#toast.on{transform:translate(-50%,0)}
+#toast b{color:var(--y)}
+#ov{position:fixed;inset:0;z-index:50;background:rgba(3,16,20,.85);display:none;place-items:center;padding:16px;overflow-y:auto}
+#ov.on{display:grid}
+.ovp{background:var(--card);border:4px solid var(--y);box-shadow:0 8px 0 #041013;border-radius:8px;padding:24px 20px;max-width:440px;width:100%;text-align:center;animation:pop .4s steps(6);outline:none}
+@keyframes pop{from{transform:scale(.3);opacity:0}}
+.ovp h2{font-size:clamp(16px,4.6vw,24px);color:var(--y);text-shadow:3px 3px 0 #041013;margin-bottom:14px}
+.ovp p{margin:0 0 12px}
+.bs{display:flex;justify-content:center;gap:10px;margin:12px 0 16px}
+.bs span{display:inline-block;animation:starin .5s steps(5) both}
+@keyframes starin{from{transform:scale(0) rotate(-90deg)}}
+.loot{display:inline-block;font:400 13px var(--px);color:var(--y);background:#06181c;border:3px solid #041013;border-radius:6px;padding:8px 12px;margin-bottom:16px}
+.ovb{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.lvbig{width:96px;height:96px;margin:6px auto 16px;display:grid;place-items:center;background:var(--y);color:#14161a;border:4px solid #041013;border-radius:8px;box-shadow:inset 0 -8px 0 var(--yD),0 6px 0 #041013;font:400 38px var(--px);animation:pop .5s steps(6)}
+.rank{font-size:17px}.rank b{color:var(--y)}
+.fl{position:fixed;z-index:70;font:400 14px var(--px);color:var(--y);text-shadow:2px 2px 0 #041013;pointer-events:none;white-space:nowrap;opacity:0;animation:fl .9s steps(9) both}
+@keyframes fl{0%{opacity:1}100%{opacity:0;transform:translateY(-64px)}}
+#fxc{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:80}
+</style>
+<section id="view" class="band"><div class="in" id="vin"></div></section>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="ov"></div>
+<canvas id="fxc" aria-hidden="true"></canvas>
+
+<script>
+
+{
+const $=s=>document.querySelector(s);
+const K='maths-ia-v1';
+let S={xp:0,done:{},q:{},ch:{},tried:{},snd:1,bd:null};
+try{const r=localStorage.getItem(K);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const probe=document.createElement('i');probe.style.display='none';document.body.append(probe);
+const C=n=>{probe.style.color=`var(--${n})`;return getComputedStyle(probe).color};
+const fmt=(v,d=2)=>(Math.abs(v)<5e-4?0:v).toFixed(d).replace('.',',').replace('-','−');
+const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const gau=r=>Math.sqrt(-2*Math.log(1-r()))*Math.cos(2*Math.PI*r());
+const sig=z=>1/(1+Math.exp(-z));
+let live=[];
+
+/* ---------- canvas helpers ---------- */
+function mk(host,ratio,draw){
+  const c=document.createElement('canvas');host.append(c);
+  const g=c.getContext('2d');const o={c,g,W:0,H:0};
+  o.re=()=>{if(!o.W)return;g.clearRect(0,0,o.W,o.H);draw(o)};
+  o.fit=()=>{const W=host.clientWidth;if(!W)return;const H=Math.round(Math.min(W*ratio,460));const d=devicePixelRatio||1;c.width=W*d;c.height=H*d;c.style.width=W+'px';c.style.height=H+'px';g.setTransform(d,0,0,d,0,0);o.W=W;o.H=H;o.hm=null;o.hk=null;o.re()};
+  const ro=new ResizeObserver(o.fit);ro.observe(host);live.push(()=>ro.disconnect());
+  return o}
+const fr=(o,x0,x1,y0,y1)=>o.f={x0,x1,y0,y1,X:x=>(x-x0)/(x1-x0)*o.W,Y:y=>o.H-(y-y0)/(y1-y0)*o.H,iX:p=>x0+p/o.W*(x1-x0),iY:p=>y0+(o.H-p)/o.H*(y1-y0)};
+const sq=(o,s,cx=0,cy=0)=>{const r=o.W/o.H;return r>=1?fr(o,cx-s*r,cx+s*r,cy-s,cy+s):fr(o,cx-s,cx+s,cy-s/r,cy+s/r)};
+function grid(o,f,st=1){
+  const g=o.g;g.lineWidth=1;g.strokeStyle=C('gl');g.beginPath();
+  for(let i=Math.ceil(f.x0/st);i*st<=f.x1;i++){const p=Math.round(f.X(i*st))+.5;g.moveTo(p,0);g.lineTo(p,o.H)}
+  for(let i=Math.ceil(f.y0/st);i*st<=f.y1;i++){const p=Math.round(f.Y(i*st))+.5;g.moveTo(0,p);g.lineTo(o.W,p)}
+  g.stroke();g.strokeStyle=C('ax');g.beginPath();
+  const X0=Math.round(f.X(0))+.5,Y0=Math.round(f.Y(0))+.5;g.moveTo(X0,0);g.lineTo(X0,o.H);g.moveTo(0,Y0);g.lineTo(o.W,Y0);g.stroke();
+  g.fillStyle=C('mut');g.font='12px Inter,sans-serif';
+  for(let i=Math.ceil(f.x0/st);i*st<=f.x1;i++){if(i&&i%2==0)g.fillText(String(i*st).replace('-','−'),f.X(i*st)+3,Math.min(o.H-4,Y0+14))}
+  for(let i=Math.ceil(f.y0/st);i*st<=f.y1;i++){if(i&&i%2==0)g.fillText(String(i*st).replace('-','−'),Math.max(4,X0+4),f.Y(i*st)-3)}
+}
+function arrow(g,x1,y1,x2,y2,c,w=3){
+  const a=Math.atan2(y2-y1,x2-x1),L=13;g.strokeStyle=c;g.fillStyle=c;g.lineWidth=w;g.lineCap='round';
+  g.beginPath();g.moveTo(x1,y1);g.lineTo(x2-L*.7*Math.cos(a),y2-L*.7*Math.sin(a));g.stroke();
+  g.beginPath();g.moveTo(x2,y2);g.lineTo(x2-L*Math.cos(a-.42),y2-L*Math.sin(a-.42));g.lineTo(x2-L*Math.cos(a+.42),y2-L*Math.sin(a+.42));g.closePath();g.fill()}
+function dot(g,x,y,r,c,ring){g.beginPath();g.arc(x,y,r,0,7);g.fillStyle=c;g.fill();if(ring){g.lineWidth=2;g.strokeStyle=ring;g.stroke()}}
+function label(g,t,x,y,c,b){g.font=(b?'600 ':'')+'14px Inter,sans-serif';g.fillStyle=c;g.fillText(t,x,y)}
+function curve(o,f,fn,c,w=3,dash){const g=o.g;g.strokeStyle=c;g.lineWidth=w;g.setLineDash(dash||[]);g.beginPath();let pen=0;for(let p=0;p<=o.W;p+=2){const y=fn(f.iX(p));if(!isFinite(y)){pen=0;continue}const Y=f.Y(y);pen?g.lineTo(p,Y):g.moveTo(p,Y);pen=1}g.stroke();g.setLineDash([])}
+function heat(o,res,fn){
+  const f=o.f,w=Math.ceil(o.W/res),h=Math.ceil(o.H/res),oc=document.createElement('canvas');oc.width=w;oc.height=h;
+  const ig=oc.getContext('2d'),im=ig.createImageData(w,h);
+  for(let j=0;j<h;j++)for(let i=0;i<w;i++){const c=fn(f.iX((i+.5)*res),f.iY((j+.5)*res)),k=(j*w+i)*4;im.data[k]=c[0];im.data[k+1]=c[1];im.data[k+2]=c[2];im.data[k+3]=c[3]??255}
+  ig.putImageData(im,0,0);return oc}
+const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
+function drag(o,pts,move,tap,sn=.1){
+  let cur=null;const c=o.c;
+  const pos=e=>{const r=c.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+  c.addEventListener('pointerdown',e=>{const[px,py]=pos(e);let best=34;cur=null;
+    pts().forEach((p,i)=>{const d=Math.hypot(o.f.X(p[0])-px,o.f.Y(p[1])-py);if(d<best){best=d;cur=i}});
+    if(cur!=null){c.setPointerCapture(e.pointerId);e.preventDefault()}else if(tap)tap(o.f.iX(px),o.f.iY(py))});
+  c.addEventListener('pointermove',e=>{if(cur==null)return;const[px,py]=pos(e);const p=pts()[cur];
+    p[0]=Math.max(o.f.x0,Math.min(o.f.x1,Math.round(o.f.iX(px)/sn)*sn));p[1]=Math.max(o.f.y0,Math.min(o.f.y1,Math.round(o.f.iY(py)/sn)*sn));move()});
+  const up=()=>cur=null;c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up)}
+const sl=(id,l,mn,mx,st,v)=>`<label class="sl" for="${id}"><span>${l} <b id="${id}v"></b></span><input type="range" id="${id}" min="${mn}" max="${mx}" step="${st}" value="${v}"></label>`;
+const val=id=>+$('#'+id).value;
+const setv=(id,t)=>{$('#'+id+'v').textContent=t};
+const rd=a=>a.map(([l,v,h])=>`<div class="${h?'hot':''}">${l}<b>${v}</b></div>`).join('');
+function chips(host,items,cur,fn){host.innerHTML=items.map((t,i)=>`<button class="chip" data-i="${i}" aria-pressed="${i==cur}">${t}</button>`).join('');
+  host.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;host.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x==b));fn(+b.dataset.i)}}
+function anim(step){let id,on=true;const loop=()=>{if(!on)return;if(step()===false){on=false;return}id=requestAnimationFrame(loop)};id=requestAnimationFrame(loop);const stop=()=>{on=false;cancelAnimationFrame(id)};live.push(stop);return stop}
+
+/* ---------- widgets ---------- */
+const W={};
+
+W.vec=box=>{
+  box.innerHTML=`<div class="cv" id="cv"></div><p class="hint">Fais glisser la pointe des flèches a et b.</p><div class="read" id="rd"></div>`;
+  const a=[3,1],b=[1,3];
+  const o=mk($('#cv'),.78,o=>{
+    const f=sq(o,5),g=o.g;grid(o,f,1);
+    const aa=a[0]**2+a[1]**2||1e-9,dp=a[0]*b[0]+a[1]*b[1],k=dp/aa,p=[a[0]*k,a[1]*k];
+    g.setLineDash([5,5]);g.strokeStyle=C('mut');g.lineWidth=1.5;g.beginPath();g.moveTo(f.X(b[0]),f.Y(b[1]));g.lineTo(f.X(p[0]),f.Y(p[1]));g.stroke();g.setLineDash([]);
+    g.strokeStyle=C('y');g.lineWidth=6;g.globalAlpha=.8;g.beginPath();g.moveTo(f.X(0),f.Y(0));g.lineTo(f.X(p[0]),f.Y(p[1]));g.stroke();g.globalAlpha=1;
+    const a1=Math.atan2(-a[1],a[0]),a2=Math.atan2(-b[1],b[0]);g.strokeStyle=C('mut');g.lineWidth=1.5;g.beginPath();
+    let d=a2-a1;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;g.arc(f.X(0),f.Y(0),34,a1,a1+d,d<0);g.stroke();
+    arrow(g,f.X(0),f.Y(0),f.X(a[0]),f.Y(a[1]),C('t'),4);arrow(g,f.X(0),f.Y(0),f.X(b[0]),f.Y(b[1]),C('r'),4);
+    dot(g,f.X(a[0]),f.Y(a[1]),7,C('t'),C('bg'));dot(g,f.X(b[0]),f.Y(b[1]),7,C('r'),C('bg'));
+    label(g,`a (${fmt(a[0],1)} ; ${fmt(a[1],1)})`,f.X(a[0])+10,f.Y(a[1])-10,C('t'),1);label(g,`b (${fmt(b[0],1)} ; ${fmt(b[1],1)})`,f.X(b[0])+10,f.Y(b[1])-10,C('r'),1);
+    const na=Math.sqrt(aa),nb=Math.hypot(b[0],b[1]),cs=nb&&na>1e-6?dp/(na*nb):0;
+    $('#rd').innerHTML=rd([['‖a‖',fmt(na)],['‖b‖',fmt(nb)],['a · b',fmt(dp),1],['cos θ',fmt(cs),1],['angle θ',Math.round(Math.acos(Math.max(-1,Math.min(1,cs)))*180/Math.PI)+'°']]);
+    if(na>1&&nb>1){if(Math.abs(cs)<.02)award('vec1');if(cs>.995)award('vec2');if(cs<-.995)award('vec3')}
+  });
+  drag(o,()=>[a,b],o.re)};
+
+W.mat=box=>{
+  const P=[['Identité',[1,0,0,1]],['Rotation 45°',[.7,-.7,.7,.7]],['Cisaillement',[1,1,0,1]],['Étirement',[2,0,0,.5]],['Miroir',[-1,0,0,1]],['Écrasement',[1,2,.5,1]]];
+  box.innerHTML=`<div class="cv" id="cv"></div><div class="chips" id="pr"></div><div class="ctl">${sl('a','a',-2,2,.1,1.5)+sl('b','b',-2,2,.1,.5)+sl('c','c',-2,2,.1,.3)+sl('d','d',-2,2,.1,1)}</div><div class="read" id="rd"></div>`;
+  const o=mk($('#cv'),.78,o=>{
+    const f=sq(o,4),g=o.g,[a,b,c,d]=['a','b','c','d'].map(val);grid(o,f,1);
+    const T=(x,y)=>[f.X(a*x+b*y),f.Y(c*x+d*y)];
+    g.strokeStyle=C('t');g.globalAlpha=.35;g.lineWidth=1.2;g.beginPath();
+    for(let i=-8;i<=8;i++){let p=T(i,-8),q=T(i,8);g.moveTo(...p);g.lineTo(...q);p=T(-8,i);q=T(8,i);g.moveTo(...p);g.lineTo(...q)}g.stroke();g.globalAlpha=1;
+    g.beginPath();[[0,0],[1,0],[1,1],[0,1]].forEach((p,i)=>{const q=T(...p);i?g.lineTo(...q):g.moveTo(...q)});g.closePath();g.fillStyle=C('y');g.globalAlpha=.55;g.fill();g.globalAlpha=1;
+    const O=T(0,0);arrow(g,...O,...T(1,0),C('t'),4);arrow(g,...O,...T(0,1),C('r'),4);
+    label(g,'î → (a ; c)',T(1,0)[0]+8,T(1,0)[1]+16,C('t'),1);label(g,'ĵ → (b ; d)',T(0,1)[0]+8,T(0,1)[1]-8,C('r'),1);
+    const det=a*d-b*c;['a','b','c','d'].forEach(k=>setv(k,fmt(val(k),1)));
+    $('#rd').innerHTML=rd([['W',`[${fmt(a,1)} ${fmt(b,1)} ; ${fmt(c,1)} ${fmt(d,1)}]`],['dét(W)',fmt(det),1],['Aire du carré jaune','× '+fmt(Math.abs(det))],['Orientation',det<0?'inversée':det==0?'écrasée':'conservée']]);
+    if(Math.abs(det)<.005)award('mat1');if(det<-.05)award('mat3');
+    const e=.06;if(Math.abs(a)<e&&Math.abs(d)<e&&Math.abs(Math.abs(b)-1)<e&&Math.abs(c+b)<e)award('mat2');
+  });
+  chips($('#pr'),P.map(p=>p[0]),-1,i=>{['a','b','c','d'].forEach((k,j)=>$('#'+k).value=P[i][1][j]);o.re()});
+  ['a','b','c','d'].forEach(k=>$('#'+k).oninput=o.re)};
+
+W.der=box=>{
+  const F=[['x²',x=>x*x,x=>2*x],['x³ − 3x',x=>x**3-3*x,x=>3*x*x-3],['sin x',Math.sin,Math.cos],['sigmoïde',sig,x=>sig(x)*(1-sig(x))]];
+  let fi=1;
+  box.innerHTML=`<div class="cv" id="cv"></div><div class="chips" id="fn"></div><div class="ctl">${sl('x0','Point x',-2.5,2.5,.05,1.5)+sl('h','Écart h',.01,2,.01,1)}</div><div class="read" id="rd"></div>`;
+  const o=mk($('#cv'),.7,o=>{
+    const[,fn,df]=F[fi],f=sq(o,3.2),g=o.g,x=val('x0'),h=val('h');grid(o,f,1);
+    curve(o,f,fn,C('ink'),3);
+    const s=(fn(x+h)-fn(x))/h,d=df(x);
+    curve(o,f,t=>fn(x)+s*(t-x),C('r'),2,[6,5]);curve(o,f,t=>fn(x)+d*(t-x),C('t'),3);
+    dot(g,f.X(x+h),f.Y(fn(x+h)),6,C('r'),C('bg'));dot(g,f.X(x),f.Y(fn(x)),8,C('t'),C('bg'));
+    setv('x0',fmt(x));setv('h',fmt(h));
+    $('#rd').innerHTML=rd([['f(x)',fmt(fn(x))],['Pente sécante',fmt(s)],["Dérivée f′(x)",fmt(d),1],['Écart',fmt(Math.abs(s-d),3)]]);
+    if(Math.abs(d)<.03)award('der1');if(h<=.02&&Math.abs(s-d)<.03)award('der2');if(fi==3&&d<.02)award('der3');
+  });
+  chips($('#fn'),F.map(f=>f[0]),fi,i=>{fi=i;o.re()});['x0','h'].forEach(k=>$('#'+k).oninput=o.re)};
+
+W.gd=box=>{
+  const F=[
+    ['Bol',[-3,3,-3,3],(x,y)=>x*x+4*y*y,(x,y)=>[2*x,8*y],0,[-2.5,2.2]],
+    ['Vallée tordue',[-2,2,-1,3],(x,y)=>(1-x)**2+5*(y-x*x)**2,(x,y)=>[-2*(1-x)-20*x*(y-x*x),10*(y-x*x)],0,[-1.6,2.6]],
+    ['Deux creux',[-2,2,-2,2],(x,y)=>(x*x-1)**2+y*y+.3*x,(x,y)=>[4*x*(x*x-1)+.3,2*y],-.31,[1.6,1.5]]];
+  let fi=0,p,path,v,stop=null,steps=0,mom=false;
+  box.innerHTML=`<div class="cv" id="cv"></div><p class="hint">Touche la carte pour placer la bille de départ. Plus c'est clair, plus la perte est haute.</p><div class="chips" id="fn"></div><div class="ctl">${sl('lr','Taux d\'apprentissage η',0,100,1,55)}</div><div class="chips"><button class="btn" id="run">Lancer</button><button class="btn ghost" id="one">Un pas</button><button class="chip" id="mo" aria-pressed="false">Momentum</button></div><div class="read" id="rd"></div>`;
+  const lr=()=>10**(-3+3*val('lr')/100);
+  const reset=s=>{p=(s||F[fi][5]).slice();path=[p.slice()];v=[0,0];steps=0;if(stop){stop();stop=null;$('#run').textContent='Lancer'}};
+  const cs=[[11,93,99],[44,150,150],[160,215,205],[255,240,180]];
+  const o=mk($('#cv'),.75,o=>{
+    const[,R,fn,gr,mn]=F[fi],f=fr(o,...R),g=o.g;
+    if(!o.hm||o.hk!=fi){const hi=fn(R[0],R[3])-mn;o.hm=heat(o,4,(x,y)=>{const t=Math.log(1+fn(x,y)-mn)/Math.log(1+hi);const s=Math.min(.999,Math.max(0,t))*3,i=Math.floor(s),c=mix(cs[i],cs[i+1],s-i);return(t*14%1)<.07?c.map(v=>v*.82):c});o.hk=fi}
+    g.imageSmoothingEnabled=true;g.drawImage(o.hm,0,0,o.W,o.H);
+    g.strokeStyle='#fff';g.lineWidth=2.5;g.beginPath();path.forEach((q,i)=>i?g.lineTo(f.X(q[0]),f.Y(q[1])):g.moveTo(f.X(q[0]),f.Y(q[1])));g.stroke();
+    path.forEach(q=>dot(g,f.X(q[0]),f.Y(q[1]),2.5,'#fff'));
+    if(isFinite(p[0]))dot(g,f.X(p[0]),f.Y(p[1]),9,C('r'),'#fff');
+    const L=fn(...p),G=gr(...p),gn=Math.hypot(...G);
+    if(gn>0&&isFinite(gn)){const s=Math.min(1,.8/gn);{const X2=f.X(p[0]-G[0]*s),Y2=f.Y(p[1]-G[1]*s);arrow(g,f.X(p[0]),f.Y(p[1]),X2,Y2,'#041013',7);arrow(g,f.X(p[0]),f.Y(p[1]),X2,Y2,'#ffffff',3)}}
+    setv('lr',fmt(lr(),3));
+    const div=!isFinite(L)||Math.abs(p[0])>40||Math.abs(p[1])>40;
+    $('#rd').innerHTML=rd([['Pas',steps],['Perte f(x, y)',div?'∞':fmt(L,4),1],['‖∇f‖',div?'∞':fmt(gn,3)],['Position',div?'perdue !':`(${fmt(p[0])} ; ${fmt(p[1])})`]]);
+    if(div)award('gd2');
+    if(fi==0&&L<1e-3&&steps<=20&&steps>0)award('gd1');
+    if(fi==2&&p[0]<-.8&&gn<.01)award('gd3');
+  });
+  const step=()=>{const G=F[fi][3](...p);if(mom){v=[.9*v[0]+G[0],.9*v[1]+G[1]]}else v=G;p=[p[0]-lr()*v[0],p[1]-lr()*v[1]];steps++;path.push(p.slice());if(path.length>400)path.shift();o.re();return isFinite(p[0])&&Math.abs(p[0])<40&&Math.abs(p[1])<40&&Math.hypot(...F[fi][3](...p))>1e-4&&steps<300};
+  reset();
+  chips($('#fn'),F.map(f=>f[0]),0,i=>{fi=i;reset();o.re()});
+  $('#lr').oninput=()=>{reset(path[0]);o.re()};
+  $('#mo').onclick=e=>{mom=!mom;e.target.setAttribute('aria-pressed',mom);reset(path[0]);o.re()};
+  $('#one').onclick=()=>{if(!isFinite(p[0]))reset(path[0]);step()};
+  $('#run').onclick=()=>{if(stop){stop();stop=null;$('#run').textContent='Lancer';return}
+    if(steps>0)reset(path[0]);$('#run').textContent='Pause';let t=0;
+    stop=anim(()=>{if(++t%6)return;if(!step()){stop=null;$('#run').textContent='Lancer';return false}})};
+  drag(o,()=>[],()=>{},(x,y)=>{reset([x,y]);o.re()})};
+
+W.prob=box=>{
+  box.innerHTML=`<h3 style="font-size:19px;margin-bottom:6px">Filtre anti-spam bayésien</h3><p class="hint" style="margin-top:0">Un mail contient le mot « gratuit ». Est-ce un spam ? Chaque case = 1 mail sur 200.</p><div class="icons" id="ic"></div>
+  <div class="key"><span><i style="background:var(--r)"></i>spam avec « gratuit »</span><span><i style="background:var(--r);opacity:.25"></i>spam sans</span><span><i style="background:var(--t)"></i>normal avec « gratuit »</span><span><i style="background:var(--t);opacity:.25"></i>normal sans</span></div>
+  <div class="ctl">${sl('pr','P(spam)',1,90,1,20)+sl('ls','P(gratuit | spam)',1,99,1,60)+sl('ln','P(gratuit | normal)',1,99,1,5)}</div><div class="read" id="rd"></div>
+  <h3 style="font-size:19px;margin:28px 0 8px">Loi normale et tirages</h3><div class="cv" id="cv"></div><div class="ctl">${sl('mu','Moyenne μ',-2,2,.1,0)+sl('sd','Écart-type σ',.3,2,.1,1)}</div><div class="chips"><button class="btn" id="smp">Tirer 200 échantillons</button><button class="btn ghost" id="clr">Vider</button></div><div class="read" id="rd2"></div>`;
+  const bay=()=>{const P=val('pr')/100,a=val('ls')/100,b=val('ln')/100,sw=P*a,hw=(1-P)*b,post=sw/(sw+hw);
+    ['pr','ls','ln'].forEach(k=>setv(k,val(k)+' %'));
+    const n=200,s=Math.round(P*n),sW=Math.round(s*a),hW=Math.round((n-s)*b),cells=[];
+    for(let i=0;i<n;i++)cells.push(i<sW?'var(--r)':i<s?'r':i<s+hW?'var(--t)':'t');
+    $('#ic').innerHTML=cells.map(c=>c.length>1?`<i style="background:${c}"></i>`:`<i style="background:var(--${c});opacity:.25"></i>`).join('');
+    $('#rd').innerHTML=rd([['P(spam | gratuit)',Math.round(post*100)+' %',1],['Mails avec « gratuit »',`${sW} spams + ${hW} normaux`]]);
+    if(post>.9&&P<=.2)award('pb1')};
+  ['pr','ls','ln'].forEach(k=>$('#'+k).oninput=bay);bay();
+  let xs=[];const r=rng(7);
+  const o=mk($('#cv'),.5,o=>{
+    const f=fr(o,-5,5,-.04,.75),g=o.g,mu=val('mu'),sd=val('sd');setv('mu',fmt(mu,1));setv('sd',fmt(sd,1));
+    g.strokeStyle=C('ax');g.beginPath();g.moveTo(0,f.Y(0)+.5);g.lineTo(o.W,f.Y(0)+.5);g.stroke();
+    g.fillStyle=C('mut');g.font='12px Inter,sans-serif';for(let i=-4;i<=4;i+=2)g.fillText(String(i).replace('-','−'),f.X(i)-4,o.H-4);
+    if(xs.length){const bw=.25,bins={};xs.forEach(x=>{const k=Math.floor(x/bw);bins[k]=(bins[k]||0)+1});
+      g.fillStyle=C('y');for(const k in bins){const h=bins[k]/(xs.length*bw);g.fillRect(f.X(k*bw)+1,f.Y(h),f.X(bw)-f.X(0)-2,f.Y(0)-f.Y(h))}}
+    const pdf=x=>Math.exp(-((x-mu)**2)/(2*sd*sd))/(sd*Math.sqrt(2*Math.PI));
+    g.fillStyle=C('t');g.globalAlpha=.15;g.beginPath();g.moveTo(f.X(mu-sd),f.Y(0));for(let x=mu-sd;x<=mu+sd;x+=.02)g.lineTo(f.X(x),f.Y(pdf(x)));g.lineTo(f.X(mu+sd),f.Y(0));g.fill();g.globalAlpha=1;
+    curve(o,f,pdf,C('t'),3);
+    const m=xs.length?xs.reduce((s,x)=>s+x,0)/xs.length:0,inn=xs.length?xs.filter(x=>Math.abs(x-mu)<sd).length/xs.length:0;
+    $('#rd2').innerHTML=rd([['Échantillons',xs.length],['Moyenne observée',xs.length?fmt(m):'—',1],['Dans μ ± σ',xs.length?Math.round(inn*100)+' %':'—']]);
+    if(xs.length>=1000)award('pb2')});
+  ['mu','sd'].forEach(k=>$('#'+k).oninput=()=>{xs=[];o.re()});
+  $('#smp').onclick=()=>{const mu=val('mu'),sd=val('sd');for(let i=0;i<200;i++)xs.push(mu+sd*gau(r));o.re()};
+  $('#clr').onclick=()=>{xs=[];o.re()}};
+
+W.act=box=>{
+  const g1=x=>.5*x*(1+Math.tanh(.7978845608*(x+.044715*x**3)));
+  const F=[['Sigmoïde',sig],['tanh',Math.tanh],['ReLU',x=>Math.max(0,x)],['GELU',g1]];let fi=0;
+  box.innerHTML=`<div class="cv" id="cv"></div><div class="key"><span><i style="background:var(--t)"></i>f(z)</span><span><i style="background:var(--r)"></i>dérivée f′(z)</span></div><div class="chips" id="fn"></div><div class="ctl">${sl('z','Entrée z = w·x + b',-6,6,.1,1)}</div><div class="read" id="rd"></div>`;
+  const o=mk($('#cv'),.62,o=>{
+    const fn=F[fi][1],d=x=>(fn(x+1e-4)-fn(x-1e-4))/2e-4,f=sq(o,2.2,0,.6),g=o.g,z=val('z');grid(o,f,1);
+    curve(o,f,d,C('r'),2,[6,5]);curve(o,f,fn,C('t'),3.5);
+    g.setLineDash([3,4]);g.strokeStyle=C('mut');g.lineWidth=1;g.beginPath();g.moveTo(f.X(z),f.Y(0));g.lineTo(f.X(z),f.Y(fn(z)));g.stroke();g.setLineDash([]);
+    dot(g,f.X(z),f.Y(fn(z)),8,C('t'),C('bg'));dot(g,f.X(z),f.Y(d(z)),6,C('r'),C('bg'));
+    setv('z',fmt(z,1));const dz=d(z);
+    $('#rd').innerHTML=rd([['Sortie f(z)',fmt(fn(z),3),1],['Gradient f′(z)',fmt(dz,3)],['Signal transmis',dz<.01?'presque nul':dz<.3?'faible':'fort']]);
+    if(fi==0&&dz<.01)award('ac1');if(fi==2&&z<0)award('ac2')});
+  chips($('#fn'),F.map(f=>f[0]),0,i=>{fi=i;o.re()});$('#z').oninput=o.re};
+
+W.neu=box=>{
+  const r=rng(3),D=[];while(D.length<44){const y=D.length%2,x1=(y?1.1:-1.1)+gau(r)*.75,x2=(y?.9:-.9)+gau(r)*.75;if((x1+x2)*(y?1:-1)>.45)D.push([x1,x2,y])}
+  let tr=null,trained=false;
+  box.innerHTML=`<div class="cv" id="cv"></div><p class="hint">Règle les poids pour séparer les points orange (classe 1) des points bleu-vert (classe 0).</p><div class="ctl">${sl('w1','Poids w₁',-5,5,.1,-1)+sl('w2','Poids w₂',-5,5,.1,2)+sl('b0','Biais b',-5,5,.1,1)}</div><div class="chips"><button class="btn" id="tr">Entraîner par descente de gradient</button><button class="btn ghost" id="rz">Mélanger les poids</button></div><div class="read" id="rd"></div>`;
+  const tc=[11,93,99],rc=[217,90,40];
+  const o=mk($('#cv'),.75,o=>{
+    const f=sq(o,3),g=o.g,w1=val('w1'),w2=val('w2'),b=val('b0');
+    const hk=w1+','+w2+','+b+o.W;if(o.hk!=hk){o.hm=heat(o,6,(x,y)=>[...mix(tc,rc,sig(w1*x+w2*y+b)),70]);o.hk=hk}
+    g.drawImage(o.hm,0,0,o.W,o.H);grid(o,f,1);
+    if(Math.abs(w2)>1e-6)curve(o,f,x=>-(w1*x+b)/w2,C('ink'),3);
+    let ok=0,L=0;D.forEach(([x,y,c])=>{const p=sig(w1*x+w2*y+b),hit=(p>.5)==(c==1);ok+=hit;L-=Math.log(Math.max(1e-9,c?p:1-p));
+      dot(g,f.X(x),f.Y(y),7,c?C('r'):C('t'),hit?C('bg'):C('ink'));if(!hit){g.lineWidth=2.5;g.strokeStyle=C('ink');g.beginPath();g.arc(f.X(x),f.Y(y),11,0,7);g.stroke()}});
+    ['w1','w2','b0'].forEach(k=>setv(k,fmt(val(k),1)));L/=D.length;
+    $('#rd').innerHTML=rd([['Précision',Math.round(ok/D.length*100)+' %',1],['Perte (entropie croisée)',fmt(L,3)],['Mal classés',D.length-ok]]);
+    if(ok==D.length&&!trained)award('ne1');if(L<.12)award('ne2')});
+  ['w1','w2','b0'].forEach(k=>$('#'+k).oninput=o.re);
+  $('#rz').onclick=()=>{const q=rng(Date.now()%1e6);['w1','w2','b0'].forEach(k=>$('#'+k).value=(q()*8-4).toFixed(1));trained=false;o.re()};
+  $('#tr').onclick=()=>{if(tr)return;trained=true;let n=0;tr=anim(()=>{let w=[val('w1'),val('w2'),val('b0')];
+    for(let s=0;s<3;s++){const G=[0,0,0];D.forEach(([x,y,c])=>{const e=sig(w[0]*x+w[1]*y+w[2])-c;G[0]+=e*x;G[1]+=e*y;G[2]+=e});w=w.map((v,i)=>Math.max(-5,Math.min(5,v-.6*G[i]/D.length)))}
+    ['w1','w2','b0'].forEach((k,i)=>$('#'+k).value=w[i]);o.re();if(++n>90){tr=null;return false}})}};
+
+W.sm=box=>{
+  const N=['chat','chien','oiseau','poisson'];let tc=0;
+  box.innerHTML=`<p class="hint" style="margin-top:0">Le réseau voit une image et produit un score brut (logit) par classe. Quelle est la bonne réponse ?</p><div class="chips" id="tc"></div><div class="bars" id="bars"></div><div class="ctl">${N.map((n,i)=>sl('l'+i,'Logit '+n,-5,5,.1,[2,1.2,.3,-1][i])).join('')+sl('T','Température T',.2,5,.1,1)}</div><div class="read" id="rd"></div>`;
+  const up=()=>{const T=val('T'),z=N.map((_,i)=>val('l'+i)),m=Math.max(...z),e=z.map(v=>Math.exp((v-m)/T)),s=e.reduce((a,b)=>a+b,0),p=e.map(v=>v/s);
+    N.forEach((_,i)=>setv('l'+i,fmt(z[i],1)));setv('T',fmt(T,1));
+    $('#bars').innerHTML=p.map((v,i)=>`<div class="${i==tc?'tr':''}"><span>${N[i]}</span><s><i style="width:${v*100}%"></i></s><em>${(v*100).toFixed(1).replace('.',',')} %</em></div>`).join('');
+    const L=-Math.log(p[tc]);
+    $('#rd').innerHTML=rd([['Somme des probabilités','100 %'],['Perte = −ln p('+N[tc]+')',fmt(L,3),1],['Prédiction',N[p.indexOf(Math.max(...p))]]]);
+    if(L<.05)award('sm1');if(Math.max(...p)<.3)award('sm2');if(L>3)award('sm3')};
+  chips($('#tc'),N.map(n=>'Vraie classe : '+n),0,i=>{tc=i;up()});
+  N.forEach((_,i)=>$('#l'+i).oninput=up);$('#T').oninput=up;up()};
+
+W.mlp=box=>{
+  const mkD=(k)=>{const r=rng(11+k),D=[];
+    if(k==0)while(D.length<160){const x=r()*6-3,y=r()*6-3,d=Math.hypot(x,y);if(Math.abs(d-1.5)>.25)D.push([x,y,d<1.5?1:0])}
+    if(k==1)while(D.length<160){const x=r()*6-3,y=r()*6-3;if(Math.abs(x)>.3&&Math.abs(y)>.3)D.push([x,y,x*y>0?1:0])}
+    if(k==2)for(let i=0;i<80;i++){const t=i/80*3.2+.3,n=()=>gau(r)*.12;D.push([t*.85*Math.cos(t*1.9)+n(),t*.85*Math.sin(t*1.9)+n(),1],[-t*.85*Math.cos(t*1.9)+n(),-t*.85*Math.sin(t*1.9)+n(),0])}
+    return D};
+  const DN=['Cercle','XOR','Spirale'];let di=1,D=mkD(1),net,ep=0,hist=[],stop=null;
+  box.innerHTML=`<div class="cv" id="cv"></div><div class="chips" id="ds"></div><div class="ctl">${sl('H','Neurones cachés',1,16,1,4)+sl('lr2','Taux d\'apprentissage',.05,2,.05,.6)}</div><div class="chips"><button class="btn" id="go2">Entraîner</button><button class="btn ghost" id="rs">Réinitialiser</button></div><div class="read" id="rd"></div>`;
+  const init=()=>{const H=val('H'),r=rng(5+H*7);net={H,W1:Array.from({length:H},()=>[gau(r),gau(r)]),b1:Array.from({length:H},()=>gau(r)*.5),W2:Array.from({length:H},()=>gau(r)*.5),b2:0};ep=0;hist=[]};
+  const fw=(x,y)=>{const h=net.W1.map((w,j)=>Math.tanh(w[0]*x+w[1]*y+net.b1[j]));return[h,sig(h.reduce((s,v,j)=>s+v*net.W2[j],net.b2))]};
+  const train=()=>{const H=net.H,g1=net.W1.map(()=>[0,0]),gb1=Array(H).fill(0),g2=Array(H).fill(0);let gb2=0,L=0;
+    D.forEach(([x,y,c])=>{const[h,o]=fw(x,y),d=o-c;L-=Math.log(Math.max(1e-9,c?o:1-o));gb2+=d;
+      for(let j=0;j<H;j++){g2[j]+=d*h[j];const dh=d*net.W2[j]*(1-h[j]*h[j]);g1[j][0]+=dh*x;g1[j][1]+=dh*y;gb1[j]+=dh}});
+    const n=D.length,lr=val('lr2');for(let j=0;j<H;j++){net.W2[j]-=lr*g2[j]/n;net.W1[j][0]-=lr*g1[j][0]/n;net.W1[j][1]-=lr*g1[j][1]/n;net.b1[j]-=lr*gb1[j]/n}net.b2-=lr*gb2/n;ep++;return L/n};
+  const tc=[11,93,99],rc=[217,90,40];
+  const o=mk($('#cv'),.75,o=>{
+    const f=sq(o,3.2),g=o.g;o.hm=heat(o,8,(x,y)=>[...mix(tc,rc,fw(x,y)[1]),90]);g.drawImage(o.hm,0,0,o.W,o.H);
+    let ok=0;D.forEach(([x,y,c])=>{const p=fw(x,y)[1];ok+=(p>.5)==(c==1);dot(g,f.X(x),f.Y(y),4.5,c?C('r'):C('t'),C('bg'))});
+    if(hist.length>1){const w=Math.min(150,o.W*.35),h=46,x0=o.W-w-10,y0=10,mx=Math.max(...hist);g.fillStyle=C('bg');g.globalAlpha=.85;g.fillRect(x0-6,y0-4,w+12,h+22);g.globalAlpha=1;
+      g.strokeStyle=C('r');g.lineWidth=2;g.beginPath();hist.forEach((v,i)=>{const X=x0+i/(hist.length-1)*w,Y=y0+h-v/mx*h;i?g.lineTo(X,Y):g.moveTo(X,Y)});g.stroke();label(g,'perte',x0,y0+h+14,C('mut'))}
+    setv('H',net.H);setv('lr2',fmt(val('lr2')));const acc=ok/D.length;
+    $('#rd').innerHTML=rd([['Époques',ep],['Précision',Math.round(acc*100)+' %',1],['Perte',hist.length?fmt(hist[hist.length-1],3):'—'],['Paramètres',net.H*4+1]]);
+    if(di==1&&acc>=.99)award('ml1');if(di==2&&acc>=.9)award('ml2');if(di==0&&acc>=.97&&net.H<=3)award('ml3')});
+  const halt=()=>{if(stop){stop();stop=null}$('#go2').textContent='Entraîner'};
+  init();o.re();
+  chips($('#ds'),DN,di,i=>{halt();di=i;D=mkD(i);init();o.re()});
+  $('#H').oninput=()=>{halt();init();o.re()};$('#lr2').oninput=()=>setv('lr2',fmt(val('lr2')));
+  $('#rs').onclick=()=>{halt();init();o.re()};
+  $('#go2').onclick=()=>{if(stop){halt();return}$('#go2').textContent='Pause';stop=anim(()=>{let L;for(let s=0;s<8;s++)L=train();if(ep%16==0||hist.length<2){hist.push(L);if(hist.length>120)hist.shift()}o.re();if(ep>=6000){halt();return false}})}};
+
+W.att=box=>{
+  const T=[['Le',[-2.2,.4]],['chat',[1.2,2]],['mange',[2.4,-.4]],['la',[-1.8,-1.2]],['souris',[.2,2.7]]];const q=[1.6,1.2];
+  box.innerHTML=`<div class="cv" id="cv"></div><p class="hint">Les points sont les clés k des mots. Fais glisser la requête q (flèche jaune) : le mot regardé le plus est celui dont la clé pointe dans la même direction.</p><div class="bars" id="bars"></div><div class="ctl">${sl('dk','Dimension d (pour √d)',1,64,1,4)}</div><div class="read" id="rd"></div>`;
+  const o=mk($('#cv'),.72,o=>{
+    const f=sq(o,3.3),g=o.g,d=val('dk');grid(o,f,1);
+    const sc=T.map(t=>(q[0]*t[1][0]+q[1]*t[1][1])/Math.sqrt(d)),m=Math.max(...sc),e=sc.map(v=>Math.exp(v-m)),s=e.reduce((a,b)=>a+b,0),w=e.map(v=>v/s);
+    T.forEach(([n,k],i)=>{g.globalAlpha=.25+.75*w[i];arrow(g,f.X(0),f.Y(0),f.X(k[0]),f.Y(k[1]),C('t'),2+6*w[i]);g.globalAlpha=1;label(g,n,f.X(k[0])+8,f.Y(k[1])-6,C('ink'),1)});
+    arrow(g,f.X(0),f.Y(0),f.X(q[0]),f.Y(q[1]),'#d4a800',4);dot(g,f.X(q[0]),f.Y(q[1]),8,C('y'),'#14161a');label(g,'q',f.X(q[0])+10,f.Y(q[1])+16,C('ink'),1);
+    setv('dk',d);
+    $('#bars').innerHTML=w.map((v,i)=>`<div><span>${T[i][0]}</span><s><i style="width:${v*100}%"></i></s><em>${Math.round(v*100)} %</em></div>`).join('');
+    const mx=Math.max(...w);$('#rd').innerHTML=rd([['Score q·k / √d (max)',fmt(m),1],['Mot le plus regardé',T[w.indexOf(mx)][0]],['Poids max',Math.round(mx*100)+' %']]);
+    if(mx>.9)award('at1');if(mx<.25)award('at2')});
+  drag(o,()=>[q],o.re);$('#dk').oninput=o.re};
+
+/* ---------- foundations ---------- */
+
+W.rep=box=>{
+  box.innerHTML=`<div class="cv" id="cv"></div><p class="hint">Fais glisser les points A et B. Ils s'accrochent aux demi-unités.</p><div class="read" id="rd"></div>`;
+  const A=[-1,-1],B=[2,2];
+  const o=mk($('#cv'),.78,o=>{
+    const f=sq(o,5),g=o.g;grid(o,f,1);const Cn=[B[0],A[1]],P=q=>[f.X(q[0]),f.Y(q[1])];
+    g.fillStyle=C('y');g.globalAlpha=.35;g.beginPath();g.moveTo(...P(A));g.lineTo(...P(Cn));g.lineTo(...P(B));g.closePath();g.fill();g.globalAlpha=1;
+    g.lineWidth=3;g.setLineDash([6,5]);g.strokeStyle=C('t');g.beginPath();g.moveTo(...P(A));g.lineTo(...P(Cn));g.stroke();
+    g.strokeStyle=C('r');g.beginPath();g.moveTo(...P(Cn));g.lineTo(...P(B));g.stroke();g.setLineDash([]);
+    g.strokeStyle=C('ink');g.beginPath();g.moveTo(...P(A));g.lineTo(...P(B));g.stroke();
+    const dx=B[0]-A[0],dy=B[1]-A[1],d=Math.hypot(dx,dy);
+    if(dx)label(g,'Δx = '+fmt(dx,1),f.X((A[0]+B[0])/2)-26,f.Y(A[1])+(dy>=0?18:-8),C('t'),1);
+    if(dy)label(g,'Δy = '+fmt(dy,1),f.X(B[0])+8,f.Y((A[1]+B[1])/2),C('r'),1);
+    dot(g,...P(A),8,C('t'),C('bg'));dot(g,...P(B),8,C('r'),C('bg'));
+    label(g,`A (${fmt(A[0],1)} ; ${fmt(A[1],1)})`,f.X(A[0])-30,f.Y(A[1])+(dy>=0?36:-16),C('ink'));label(g,`B (${fmt(B[0],1)} ; ${fmt(B[1],1)})`,f.X(B[0])-30,f.Y(B[1])+(dy>=0?-14:24),C('ink'));
+    $('#rd').innerHTML=rd([['Δx = xB − xA',fmt(dx,1)],['Δy = yB − yA',fmt(dy,1)],['Δx² + Δy²',fmt(dx*dx+dy*dy,2)],['Distance AB',fmt(d,3),1]]);
+    if(Math.abs(d-5)<1e-9&&dx&&dy)award('rp1');if(B[0]<0&&B[1]<0)award('rp2');
+  });
+  drag(o,()=>[A,B],o.re,null,.5)};
+
+W.fn=box=>{
+  let fi=0;
+  box.innerHTML=`<div class="cv" id="cv"></div><div class="chips" id="fm"></div><div class="ctl">${sl('fa','Coefficient a',-3,3,.1,1)+sl('fb','Coefficient b',-4,4,.1,-1)+sl('fx','Entrée x',-4,4,.1,1)}</div><div class="read" id="rd"></div>`;
+  const o=mk($('#cv'),.75,o=>{
+    const f=sq(o,5),g=o.g,a=val('fa'),b=val('fb'),x=val('fx'),fn=fi?t=>a*t*t+b:t=>a*t+b,y=fn(x);grid(o,f,1);
+    if(!fi){dot(g,f.X(2),f.Y(3),7,C('bg'),C('ink'));label(g,'(2 ; 3)',f.X(2)+10,f.Y(3)-8,C('ink'));
+      g.strokeStyle=C('y');g.lineWidth=5;g.beginPath();g.moveTo(f.X(x),f.Y(y));g.lineTo(f.X(x+1),f.Y(y));g.lineTo(f.X(x+1),f.Y(y+a));g.stroke();
+      label(g,'+1',f.X(x+.5)-8,f.Y(y)+(a>=0?18:-8),C('mut'));label(g,(a>=0?'+':'')+fmt(a,1),f.X(x+1)+6,f.Y(y+a/2)+4,C('mut'))}
+    curve(o,f,fn,C('t'),3.5);
+    g.setLineDash([3,4]);g.strokeStyle=C('mut');g.lineWidth=1;g.beginPath();g.moveTo(f.X(x),f.Y(0));g.lineTo(f.X(x),f.Y(y));g.lineTo(f.X(0),f.Y(y));g.stroke();g.setLineDash([]);
+    dot(g,f.X(x),f.Y(y),8,C('r'),C('bg'));
+    ['fa','fb','fx'].forEach(k=>setv(k,fmt(val(k),1)));
+    let z;if(!fi)z=Math.abs(a)<1e-9?(Math.abs(b)<1e-9?'tous les x':'aucun'):'x = '+fmt(-b/a);else{const r=-b/a;z=Math.abs(a)<1e-9?(Math.abs(b)<1e-9?'tous les x':'aucun'):r<0?'aucun':r==0?'x = 0':'x = ± '+fmt(Math.sqrt(r))}
+    $('#rd').innerHTML=rd([['Fonction',fi?`f(x) = ${fmt(a,1)}x² + ${fmt(b,1)}`:`f(x) = ${fmt(a,1)}x + ${fmt(b,1)}`],[`f(${fmt(x,1)})`,fmt(y),1],['f(x) = 0 pour',z]]);
+    if(!fi&&Math.abs(a)<1e-9)award('fn1');if(!fi&&Math.abs(a)>.05&&Math.abs(2*a+b-3)<.051)award('fn2');if(fi&&a<0)award('fn3');
+  });
+  chips($('#fm'),['Droite y = ax + b','Parabole y = ax² + b'],0,i=>{fi=i;o.re()});['fa','fb','fx'].forEach(k=>$('#'+k).oninput=o.re)};
+
+W.sum=box=>{
+  const E=[['i',i=>i],['i²',i=>i*i],['(1/2)ⁱ',i=>.5**i],['2ⁱ',i=>2**i]];let ei=0;
+  const nf=v=>v.toLocaleString('fr-FR',{maximumFractionDigits:5});
+  box.innerHTML=`<div class="cv" id="cv"></div><div class="key"><span><i style="background:var(--t)"></i>chaque terme</span><span><i style="background:var(--r)"></i>somme cumulée</span></div><div class="chips" id="ex"></div><div class="ctl">${sl('n','Nombre de termes n',1,20,1,6)}</div><div class="read" id="rd"></div>`;
+  const o=mk($('#cv'),.6,o=>{
+    const n=val('n'),fn=E[ei][1],g=o.g,t=[],cum=[];let s=0;for(let i=1;i<=n;i++){s+=fn(i);t.push(fn(i));cum.push(s)}
+    const mx=Math.max(...cum),pad=16,bw=(o.W-pad*2)/n,H=o.H-34,Y=v=>10+H-v/mx*H;
+    t.forEach((v,i)=>{g.fillStyle=C('t');g.fillRect(pad+i*bw+bw*.15,Y(v),bw*.7,H+10-Y(v));if(n<=12||i%2==1){g.fillStyle=C('mut');g.font='12px Inter,sans-serif';g.fillText(i+1,pad+i*bw+bw*.5-4,o.H-8)}});
+    g.strokeStyle=C('r');g.lineWidth=3;g.beginPath();cum.forEach((v,i)=>{const X=pad+i*bw+bw*.5;i?g.lineTo(X,Y(v)):g.moveTo(X,Y(v))});g.stroke();
+    cum.forEach((v,i)=>dot(g,pad+i*bw+bw*.5,Y(v),3.5,C('r')));
+    setv('n',n);
+    $('#rd').innerHTML=rd([['Notation',`Σ de i = 1 à ${n} de ${E[ei][0]}`],['Dernier terme',nf(t[n-1])],['Somme',nf(s),1]]);
+    if(ei==0&&n==10)award('pw1');if(ei==2&&n>=12)award('pw2');if(ei==3&&n==20)award('pw3');
+  });
+  chips($('#ex'),E.map(e=>'Terme '+e[0]),0,i=>{ei=i;o.re()});$('#n').oninput=o.re};
+
+W.trig=box=>{
+  const P=[Math.cos(.6),Math.sin(.6)];
+  box.innerHTML=`<div class="cv" id="cv"></div><p class="hint">Fais glisser le point rouge le long du cercle de rayon 1.</p><div class="read" id="rd"></div>`;
+  const o=mk($('#cv'),.78,o=>{
+    const f=sq(o,1.45),g=o.g,X0=f.X(0),Y0=f.Y(0),R=f.X(1)-X0;grid(o,f,.5);
+    g.strokeStyle=C('ax');g.lineWidth=2;g.beginPath();g.arc(X0,Y0,R,0,7);g.stroke();
+    const th=Math.atan2(P[1],P[0]),deg=(th*180/Math.PI+360)%360,cs=P[0],sn=P[1];
+    g.strokeStyle=C('y');g.lineWidth=4;g.beginPath();g.arc(X0,Y0,34,0,-(deg*Math.PI/180),true);g.stroke();
+    g.lineCap='round';g.lineWidth=6;g.strokeStyle=C('t');g.beginPath();g.moveTo(X0,Y0);g.lineTo(f.X(cs),Y0);g.stroke();
+    g.strokeStyle=C('r');g.beginPath();g.moveTo(f.X(cs),Y0);g.lineTo(f.X(cs),f.Y(sn));g.stroke();
+    g.strokeStyle=C('ink');g.lineWidth=2;g.beginPath();g.moveTo(X0,Y0);g.lineTo(f.X(cs),f.Y(sn));g.stroke();
+    dot(g,f.X(cs),f.Y(sn),9,C('r'),C('bg'));
+    label(g,'cos θ',X0+(f.X(cs)-X0)/2-18,Y0+(sn>=0?20:-10),C('t'),1);label(g,'sin θ',f.X(cs)+(cs>=0?8:-46),Y0+(f.Y(sn)-Y0)/2,C('r'),1);label(g,'θ',X0+40,Y0-10,C('ink'),1);
+    $('#rd').innerHTML=rd([['Angle θ',Math.round(deg)+'°'],['En radians',fmt(deg*Math.PI/180)+' rad'],['cos θ',fmt(cs,3),1],['sin θ',fmt(sn,3),1],['cos² + sin²',fmt(cs*cs+sn*sn,2)]]);
+    if(Math.abs(cs)<.01)award('tr1');if(cs<-.999)award('tr2');if(Math.abs(deg-60)<1)award('tr3');
+  });
+  drag(o,()=>[P],()=>{const r=Math.hypot(P[0],P[1]);if(r<1e-6){P[0]=1;P[1]=0}else{P[0]/=r;P[1]/=r}o.re()},null,.01)};
+
+W.exp=box=>{
+  box.innerHTML=`<div class="cv" id="cv"></div><div class="key"><span><i style="background:var(--t)"></i>y = eˣ</span><span><i style="background:var(--r)"></i>y = ln x</span><span><i style="background:var(--ax)"></i>y = x, le miroir</span></div><div class="ctl">${sl('ex','x',-3,3.2,.05,1)}</div><div class="read" id="rd"></div>
+  <h3 style="font-size:19px;margin:24px 0 4px">Le logarithme transforme × en +</h3><div class="ctl">${sl('la','a',.1,10,.1,2)+sl('lb','b',.1,10,.1,3)}</div><div class="read" id="rd2"></div>`;
+  const o=mk($('#cv'),.75,o=>{
+    const f=sq(o,4,1,1.5),g=o.g,x=val('ex'),y=Math.exp(x);grid(o,f,1);
+    curve(o,f,t=>t,C('ax'),1.5,[4,4]);curve(o,f,Math.exp,C('t'),3.5);curve(o,f,t=>t>0?Math.log(t):NaN,C('r'),3.5);
+    g.setLineDash([3,4]);g.strokeStyle=C('mut');g.lineWidth=1.5;g.beginPath();g.moveTo(f.X(x),f.Y(y));g.lineTo(f.X(y),f.Y(x));g.stroke();g.setLineDash([]);
+    dot(g,f.X(x),f.Y(y),8,C('t'),C('bg'));dot(g,f.X(y),f.Y(x),7,C('r'),C('bg'));
+    setv('ex',fmt(x));
+    $('#rd').innerHTML=rd([['eˣ',y<1e4?fmt(y,3):Math.round(y)+'',1],['ln(eˣ)',fmt(x)],['eˣ > 0 ?','toujours']]);
+    if(y>20)award('ex1');
+  });
+  const lg=()=>{const a=val('la'),b=val('lb');setv('la',fmt(a,1));setv('lb',fmt(b,1));
+    $('#rd2').innerHTML=rd([['ln a',fmt(Math.log(a),3)],['ln b',fmt(Math.log(b),3)],['ln a + ln b',fmt(Math.log(a)+Math.log(b),3),1],['a × b',fmt(a*b,2)],['ln(a × b)',fmt(Math.log(a*b),3),1]]);
+    if(a<1||b<1)award('ex2');if(Math.abs(a*b-10)<.051)award('ex3')};
+  $('#ex').oninput=o.re;['la','lb'].forEach(k=>$('#'+k).oninput=lg);lg()};
+
+W.dice=box=>{
+  let nd=1,cnt={},n=0,last='—';const r=rng(21);
+  box.innerHTML=`<div class="cv" id="cv"></div><div class="key"><span><i style="background:var(--t)"></i>fréquence observée</span><span><i style="background:var(--r)"></i>probabilité théorique</span></div><div class="chips" id="nd"></div><div class="chips" id="rl">${[1,10,100,1000].map(k=>`<button class="btn${k>1?' ghost':''}" data-k="${k}">Lancer ×${k}</button>`).join('')}</div><div class="read" id="rd"></div>`;
+  const th=s=>nd==1?1/6:(6-Math.abs(s-7))/36;
+  const o=mk($('#cv'),.6,o=>{
+    const lo=nd,hi=6*nd,K=hi-lo+1,g=o.g,pad=16,bw=(o.W-pad*2)/K,mx=nd==1?.3:.22,H=o.H-36,Y=v=>10+H-Math.min(v,mx)/mx*H;
+    for(let s=lo;s<=hi;s++){const i=s-lo,fq=n?(cnt[s]||0)/n:0,x=pad+i*bw;
+      g.fillStyle=C('t');g.fillRect(x+bw*.15,Y(fq),bw*.7,H+10-Y(fq));
+      g.strokeStyle=C('r');g.lineWidth=3;g.beginPath();g.moveTo(x+bw*.05,Y(th(s)));g.lineTo(x+bw*.95,Y(th(s)));g.stroke();
+      g.fillStyle=C('mut');g.font='12px Inter,sans-serif';g.fillText(s,x+bw*.5-(s>9?7:4),o.H-10)}
+    const tg=nd==1?6:7,fq=n?(cnt[tg]||0)/n:0;
+    $('#rd').innerHTML=rd([['Lancers',n.toLocaleString('fr-FR')],['Dernier résultat',last],[`Fréquence du ${tg}`,n?(fq*100).toFixed(1).replace('.',',')+' %':'—',1],['Probabilité théorique',nd==1?'1/6 ≈ 16,7 %':'6/36 ≈ 16,7 %']]);
+    if(n>=1000)award('ha1');if(nd==2&&n>=500)award('ha2');
+  });
+  chips($('#nd'),['Un dé','Deux dés (somme)'],0,i=>{nd=i+1;cnt={};n=0;last='—';o.re()});
+  $('#rl').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;for(let k=+b.dataset.k;k>0;k--){let s=0;for(let d=0;d<nd;d++)s+=1+Math.floor(r()*6);cnt[s]=(cnt[s]||0)+1;n++;last=s}o.re()}};
+
+W.stat=box=>{
+  const P=[[-2,0],[-.5,0],[.5,0],[1,0],[3,0]];
+  box.innerHTML=`<div class="cv" id="cv"></div><p class="hint">Fais glisser les cinq valeurs le long de l'axe. Les traits orange sont les écarts à la moyenne.</p><div class="read" id="rd"></div>`;
+  const o=mk($('#cv'),.5,o=>{
+    const f=fr(o,-5,5,-.5,1.5),g=o.g,xs=P.map(p=>p[0]),n=xs.length,m=xs.reduce((a,b)=>a+b,0)/n,v=xs.reduce((a,x)=>a+(x-m)**2,0)/n,s=Math.sqrt(v);
+    g.fillStyle=C('t');g.globalAlpha=.14;g.fillRect(f.X(m-s),0,f.X(m+s)-f.X(m-s),o.H);g.globalAlpha=1;
+    g.strokeStyle=C('ax');g.lineWidth=2;g.beginPath();g.moveTo(0,f.Y(0));g.lineTo(o.W,f.Y(0));g.stroke();
+    g.fillStyle=C('mut');g.font='12px Inter,sans-serif';for(let i=-4;i<=4;i++){g.fillRect(f.X(i)-.5,f.Y(0)-4,1,8);g.fillText(String(i).replace('-','−'),f.X(i)-4,f.Y(0)+20)}
+    [...P].sort((a,b)=>a[0]-b[0]).forEach((p,i)=>{const yy=f.Y(.25+i*.22);g.strokeStyle=C('r');g.lineWidth=3;g.beginPath();g.moveTo(f.X(m),yy);g.lineTo(f.X(p[0]),yy);g.stroke();
+      g.setLineDash([2,3]);g.lineWidth=1;g.beginPath();g.moveTo(f.X(p[0]),yy);g.lineTo(f.X(p[0]),f.Y(0));g.stroke();g.setLineDash([])});
+    g.strokeStyle=C('y');g.lineWidth=4;g.beginPath();g.moveTo(f.X(m),4);g.lineTo(f.X(m),f.Y(0));g.stroke();label(g,'moyenne',f.X(m)+6,18,C('ink'),1);
+    label(g,'μ − σ',f.X(m-s)+4,o.H-8,C('t'));label(g,'μ + σ',f.X(m+s)-38,o.H-8,C('t'));
+    P.forEach(p=>dot(g,f.X(p[0]),f.Y(0),9,C('r'),C('bg')));
+    $('#rd').innerHTML=rd([['Valeurs',xs.map(x=>fmt(x,1)).join(' ; ')],['Moyenne',fmt(m),1],['Variance',fmt(v)],['Écart-type σ',fmt(s),1]]);
+    if(s<.3)award('st1');if(Math.abs(m)<.05&&s>2)award('st2');
+  });
+  drag(o,()=>P,()=>{P.forEach(p=>p[1]=0);o.re()},null,.1)};
+
+/* ---------- from zero ---------- */
+
+const nf=v=>(+(+v).toFixed(4)).toLocaleString('fr-FR',{maximumFractionDigits:3}).replace('-','−');
+
+W.num=box=>{
+  let op=0;const OP=['+','−','×','÷'];
+  box.innerHTML=`<h3 style="font-size:19px;margin-bottom:6px">La droite des nombres</h3><div class="cv" id="cv"></div><div class="chips" id="op"></div><div class="ctl">${sl('na','Premier nombre a',-8,8,.5,3)+sl('nb','Second nombre b',-8,8,.5,-5)}</div><div class="read" id="rd"></div>
+  <h3 style="font-size:19px;margin:28px 0 6px">Les fractions</h3><div id="frc"></div><div class="ctl">${sl('fn','Numérateur : parts prises',0,16,1,3)+sl('fd','Dénominateur : parts au total',1,12,1,8)}</div><div class="read" id="rd2"></div>`;
+  const o=mk($('#cv'),.34,o=>{
+    const R=o.W<520?10:13,f=fr(o,-R,R,-1,1),g=o.g,a=val('na'),b=val('nb'),r=[a+b,a-b,a*b,b?a/b:NaN][op],yl=f.Y(-.45),cl=v=>Math.max(-R+.3,Math.min(R-.3,v));
+    g.strokeStyle=C('ax');g.lineWidth=2;g.beginPath();g.moveTo(0,yl);g.lineTo(o.W,yl);g.stroke();
+    g.fillStyle=C('mut');g.font='12px Inter,sans-serif';
+    for(let i=-R+1;i<R;i++){g.fillRect(f.X(i)-.5,yl-(i%5?4:8),1,i%5?8:16);if(i%(o.W<520?5:2)==0)g.fillText(String(i).replace('-','−'),f.X(i)-(i<0?8:3),yl+24)}
+    g.fillStyle=C('t');g.globalAlpha=.12;g.fillRect(0,0,f.X(0),yl);g.globalAlpha=1;label(g,'négatifs',8,18,C('mut'));label(g,'positifs',o.W-62,18,C('mut'));
+    if(isFinite(r)){const x1=f.X(a),x2=f.X(cl(r)),h=Math.min(70,Math.abs(x2-x1)*.5+20);
+      g.strokeStyle=C('r');g.lineWidth=3;g.beginPath();g.moveTo(x1,yl);g.quadraticCurveTo((x1+x2)/2,yl-h*1.6,x2,yl);g.stroke();
+      label(g,OP[op]+' '+(b<0?'('+nf(b)+')':nf(b)),(x1+x2)/2-20,yl-h*.8-6,C('r'),1);dot(g,x2,yl,8,C('r'),C('bg'))}
+    dot(g,f.X(a),yl,8,C('t'),C('bg'));
+    setv('na',nf(a));setv('nb',nf(b));
+    const rule=op>1?((a<0)==(b<0)?'Même signe : résultat positif':'Signes contraires : résultat négatif'):op==1&&b<0?'Retirer un négatif = avancer':op==0&&b<0?'Ajouter un négatif = reculer':'On avance vers la droite';
+    $('#rd').innerHTML=rd([['Calcul',`${nf(a)} ${OP[op]} ${b<0?'('+nf(b)+')':nf(b)}`],['Résultat',isFinite(r)?nf(r):'impossible (÷ 0)',1],['Règle',a==0&&op>1?'Zéro reste zéro':rule]]);
+    if(op==2&&a<0&&b<0)award('nb1');if(op==1&&b<0)award('nb2');
+  });
+  chips($('#op'),['Addition +','Soustraction −','Multiplication ×','Division ÷'],0,i=>{op=i;o.re()});['na','nb'].forEach(k=>$('#'+k).oninput=o.re);
+  const gcd=(x,y)=>y?gcd(y,x%y):x;
+  const fr2=()=>{const n=val('fn'),d=val('fd'),bars=Math.max(1,Math.ceil(n/d));setv('fn',n);setv('fd',d);
+    $('#frc').innerHTML=Array.from({length:bars},(_,j)=>`<div class="fbar" style="grid-template-columns:repeat(${d},minmax(0,1fr))">${Array.from({length:d},(_,i)=>`<i class="${j*d+i<n?'on':''}"></i>`).join('')}</div>`).join('');
+    const g=gcd(n,d)||1;
+    $('#rd2').innerHTML=rd([['Fraction',`${n}/${d}`],['Simplifiée',n?`${n/g}/${d/g}`:'0'],['Nombre décimal',nf(n/d),1],['Pourcentage',nf(n/d*100)+' %',1]]);
+    if(Math.abs(n/d-.75)<1e-9&&d!=4)award('nb3')};
+  ['fn','fd'].forEach(k=>$('#'+k).oninput=fr2);fr2()};
+
+W.alg=box=>{
+  const EQ=[[3,2,11],[5,-4,16],[2,7,1],[.5,3,7]];let ei=0,a,b,c,hist=[];const done=new Set();
+  box.innerHTML=`<div class="eq" id="eq"></div><div class="cv" id="cv"></div><div class="ctl">${sl('tx','Essayer une valeur de x',-10,10,.5,0)}</div><div class="read" id="rd"></div>
+  <h3 style="font-size:19px;margin:24px 0 4px">Isoler x pas à pas</h3><p class="hint" style="margin-top:0">Fais la même opération des deux côtés jusqu'à obtenir « x = … ».</p><div class="ctl">${sl('k','Nombre k',1,10,1,2)}</div>
+  <div class="chips" id="ops"><button class="btn" data-o="-">Retirer k</button><button class="btn" data-o="+">Ajouter k</button><button class="btn" data-o="/">Diviser par k</button><button class="btn" data-o="*">Multiplier par k</button><button class="btn ghost" data-o="r">Recommencer</button><button class="btn ghost" data-o="n">Équation suivante</button></div><p class="hint" id="hist"></p>`;
+  const L=()=>(Math.abs(a-1)<1e-9?'':Math.abs(a+1)<1e-9?'−':nf(a))+'x'+(Math.abs(b)<1e-9?'':(b>0?' + ':' − ')+nf(Math.abs(b)));
+  const txt=()=>`${L()} = ${nf(c)}`;
+  const load=i=>{ei=i;[a,b,c]=EQ[i];hist=[txt()];show()};
+  const show=()=>{$('#eq').textContent=txt();$('#hist').textContent=hist.join('  ⟶  ');o.re()};
+  const o=mk($('#cv'),.56,o=>{
+    const g=o.g,x=val('tx'),lv=a*x+b,diff=c-lv,ang=Math.max(-.2,Math.min(.2,diff*.03)),cx=o.W/2,cy=o.H*.24,Lb=Math.min(o.W*.36,260),bal=Math.abs(diff)<1e-9;
+    setv('tx',nf(x));
+    g.fillStyle=C('ax');g.beginPath();g.moveTo(cx,cy);g.lineTo(cx-34,o.H-10);g.lineTo(cx+34,o.H-10);g.closePath();g.fill();
+    const ex=s=>[cx+s*Lb*Math.cos(ang),cy+s*Lb*Math.sin(ang)];
+    g.strokeStyle=bal?C('t'):C('ink');g.lineWidth=6;g.lineCap='round';g.beginPath();g.moveTo(...ex(-1));g.lineTo(...ex(1));g.stroke();dot(g,cx,cy,7,C('y'),C('ink'));
+    [[-1,`${L()}`,lv],[1,nf(c),c]].forEach(([s,t,v])=>{const[px,py]=ex(s),pw=Math.min(110,Lb*.8);g.strokeStyle=C('mut');g.lineWidth=1.5;g.beginPath();g.moveTo(px,py);g.lineTo(px-pw/2,py+46);g.moveTo(px,py);g.lineTo(px+pw/2,py+46);g.stroke();
+      g.fillStyle=s<0?C('t'):C('r');g.fillRect(px-pw/2,py+46,pw,7);g.font='600 15px Inter,sans-serif';g.textAlign='center';g.fillStyle=C('ink');g.fillText(t,px,py+76);g.font='14px Inter,sans-serif';g.fillStyle=C('mut');g.fillText('vaut '+nf(v),px,py+96);g.textAlign='start'});
+    $('#rd').innerHTML=rd([['Côté gauche',nf(lv)],['Côté droit',nf(c)],['Balance',bal?'à l\'équilibre : x = '+nf(x)+' est la solution':lv>c?'penche à gauche : x trop grand':'penche à droite : x trop petit',bal]]);
+    if(bal)award('al2');
+  });
+  $('#tx').oninput=o.re;
+  $('#ops').onclick=e=>{const bt=e.target.closest('[data-o]');if(!bt)return;const k=val('k'),op=bt.dataset.o;
+    if(op=='r')return load(ei);if(op=='n')return load((ei+1)%EQ.length);
+    if(op=='-'){b-=k;c-=k}if(op=='+'){b+=k;c+=k}if(op=='/'){a/=k;b/=k;c/=k}if(op=='*'){a*=k;b*=k;c*=k}
+    [a,b,c]=[a,b,c].map(v=>Math.round(v*1e6)/1e6);hist.push(txt());show();
+    if(Math.abs(a-1)<1e-9&&Math.abs(b)<1e-9){done.add(ei);award('al1');toast(`Bravo : x = ${nf(c)}`);if(done.size==EQ.length)award('al3')}};
+  $('#k').oninput=()=>setv('k',val('k'));setv('k',val('k'));load(0)};
+
+W.llm=box=>{
+  const CP='le chat mange la souris . le chien mange la viande . le chat dort sur le canapé . la souris mange le fromage . le chien dort dans le jardin . le chat regarde la souris . la souris regarde le chat . le chien regarde le chat . le chat mange le fromage . la souris dort dans le jardin .'.split(' ');
+  const V=[...new Set(CP)],BG={};for(let i=0;i<CP.length-1;i++){const p=CP[i],q=CP[i+1];(BG[p]=BG[p]||{})[q]=(BG[p][q]||0)+1}
+  const E={};V.forEach((w,i)=>{const r=rng(100+i*13);E[w]=Array.from({length:8},()=>+(gau(r)*.8).toFixed(2))});
+  const ST=['Découpage','Vecteurs','Attention','Couches','Probabilités','Choix'];
+  let ctx=['le','chat'],st=0,stop=null;const seen=new Set([0]);
+  box.innerHTML=`<p class="hint" style="margin-top:0">Modèle jouet : 15 mots de vocabulaire, appris sur dix petites phrases. Les nombres des vecteurs sont illustratifs.</p>
+  <div class="eq" id="tx"></div><div class="chips" id="st"></div><div class="pan" id="pan"></div>
+  <h3 style="font-size:19px;margin:20px 0 4px">Mot suivant</h3><p class="hint" style="margin-top:0">Touche un mot pour le choisir toi-même, ou laisse le modèle tirer au sort.</p><div class="bars" id="nx"></div>
+  <div class="ctl">${sl('T','Température',.1,3,.1,1)}</div>
+  <div class="chips"><button class="btn" id="g1">Générer un mot</button><button class="btn ghost" id="ga">Finir la phrase</button></div><div class="chips" id="sd"></div>`;
+  const last=()=>ctx[ctx.length-1];
+  const probs=()=>{const T=val('T'),c=BG[last()]||{},ws=Object.keys(c),e=ws.map(w=>c[w]**(1/T)),s=e.reduce((x,y)=>x+y,0);return ws.map((w,i)=>[w,e[i]/s,Math.log(c[w])]).sort((x,y)=>y[1]-x[1])};
+  const att=()=>{const q=E[last()],sc=ctx.map(w=>E[w].reduce((s,v,i)=>s+v*q[i],0)/Math.sqrt(8)),m=Math.max(...sc),e=sc.map(v=>Math.exp(v-m)),s=e.reduce((x,y)=>x+y,0);return e.map(v=>v/s)};
+  const cell=v=>`<i title="${nf(v)}" style="background:${v>=0?'var(--t)':'var(--r)'};opacity:${(.15+Math.min(1,Math.abs(v))*.85).toFixed(2)}"></i>`;
+  const panel=()=>{const P=probs(),A=att();const H=[
+    `<p>Le texte est coupé en morceaux appelés <b>tokens</b> (des mots ou des bouts de mots). Chacun reçoit son numéro dans le vocabulaire.</p><div class="chips">${ctx.map(w=>`<span class="chip" style="display:inline-flex;align-items:center">${w} <small style="color:var(--mut);margin-left:6px">n° ${V.indexOf(w)}</small></span>`).join('')}</div>`,
+    `<p>Chaque numéro est remplacé par son <b>vecteur</b> (embedding) : ici 8 nombres, plus de 10 000 dans un grand modèle. Bleu-vert = positif, orange = négatif.</p><div class="emb">${ctx.map(w=>`<div><span>${w}</span>${E[w].map(cell).join('')}</div>`).join('')}</div>`,
+    `<p>Le dernier mot « ${last()} » compare sa <b>requête</b> aux <b>clés</b> des mots du texte (produits scalaires), puis un <b>softmax</b> donne les poids d'attention.</p><div class="bars">${ctx.map((w,i)=>`<div><span>${w}</span><s><i style="width:${A[i]*100}%"></i></s><em>${Math.round(A[i]*100)} %</em></div>`).join('')}</div>`,
+    `<p>Le résultat traverse une <b>couche dense</b> : y = activation(Wx + b). Un bloc « attention puis couche dense » est empilé des dizaines de fois (96 dans GPT-3). Chaque étage affine la compréhension.</p><div class="chips">${['Attention','Couche dense','Attention','Couche dense','…','× 96'].map(t=>`<span class="chip" style="display:inline-flex;align-items:center">${t}</span>`).join('')}</div>`,
+    `<p>La dernière couche donne un <b>logit</b> (score brut) pour chaque mot du vocabulaire. Le <b>softmax</b>, réglé par la température, les transforme en probabilités qui somment à 100 %.</p><div class="emb">${P.map(([w,p,l])=>`<div><span>${w}</span><small>logit ${nf(l)} → ${Math.round(p*100)} %</small></div>`).join('')||'<p>Fin de phrase.</p>'}</div>`,
+    `<p>On <b>tire un mot au hasard</b> selon ces probabilités, on l'ajoute au texte, puis tout recommence depuis l'étape 1. Un modèle écrit ainsi, un token à la fois.</p>`];
+    $('#pan').innerHTML=H[st];
+    $('#tx').innerHTML=ctx.map(w=>`<span>${w}</span>`).join(' ')+'<b class="cur">▍</b>';
+    $('#nx').innerHTML=P.map(([w,p])=>`<div data-w="${w}" role="button" tabindex="0" style="cursor:pointer"><span>${w}</span><s><i style="width:${p*100}%"></i></s><em>${Math.round(p*100)} %</em></div>`).join('')||'<p>La phrase est finie. Choisis un nouveau début ci-dessous.</p>';
+    setv('T',nf(val('T')))};
+  const add=w=>{ctx.push(w);if(val('T')<=.3)award('ll2');if(w=='.'){if(ctx.length>=4)award('ll1')}panel()};
+  const gen=()=>{const P=probs();if(!P.length)return false;let r=Math.random(),w=P[P.length-1][0];for(const[x,p]of P){if((r-=p)<0){w=x;break}}add(w);return w!='.'&&ctx.length<24};
+  chips($('#st'),ST.map((s,i)=>(i+1)+'. '+s),0,i=>{st=i;seen.add(i);if(seen.size==ST.length)award('ll3');panel()});
+  chips($('#sd'),['le chat','la souris','le chien'],-1,i=>{if(stop){stop();stop=null}ctx=['le chat','la souris','le chien'][i].split(' ');panel()});
+  $('#nx').onclick=e=>{const d=e.target.closest('[data-w]');if(d)add(d.dataset.w)};
+  $('#nx').onkeydown=e=>{const d=e.target.closest('[data-w]');if(d&&(e.key=='Enter'||e.key==' ')){e.preventDefault();add(d.dataset.w)}};
+  $('#T').oninput=panel;$('#g1').onclick=()=>gen();
+  $('#ga').onclick=()=>{if(stop)return;let t=0;stop=anim(()=>{if(++t%20)return;if(!gen()){stop=null;return false}})};
+  panel()};
+
+const FD0=[
+{id:'nombres',s:'±',t:'Nombres et fractions',n:'Nombres',w:'num',d:'Le point de départ absolu',
+ r:'Les nombres négatifs sont « sous zéro ». Moins par moins donne plus. Une fraction a/b est une division : 3/4 = 0,75 = 75 %.',
+ l:`<p>On commence vraiment au début. Les nombres se rangent sur une <b>droite</b> : zéro au milieu, les <b>positifs</b> à droite, les <b>négatifs</b> à gauche (−3 se lit « moins trois »).</p>
+<h3>Additionner et soustraire</h3><p>Ajouter un nombre positif, c'est avancer vers la droite ; ajouter un négatif, c'est reculer. Retirer un négatif revient à avancer : 2 − (−3) = 2 + 3 = 5.</p>
+<h3>Multiplier et diviser</h3><p>On multiplie les valeurs sans signe, puis on applique la règle des signes :</p>
+<div class="fx">(+) × (+) = +&nbsp;&nbsp; (−) × (−) = +&nbsp;&nbsp; (+) × (−) = −</div>
+<p>On ne peut jamais diviser par zéro.</p>
+<h3>Fractions, décimaux, pourcentages</h3><p>Une <b>fraction</b> a/b veut dire « a divisé par b » : on coupe un tout en b parts égales et on en prend a. La même quantité peut s'écrire de trois façons :</p>
+<div class="fx">3/4 = 0,75 = 75 %</div>
+<p>Le pourcentage, c'est une fraction sur 100. Deux fractions peuvent être égales : 6/8 = 3/4.</p>
+<div class="ia"><b>Dans l'IA.</b> Tout ce que manipule une IA est un nombre : des poids positifs ou négatifs, des probabilités entre 0 et 1 qu'on affiche en pourcentages (« 87 % de chances que ce soit un chat »).</div>`,
+ ch:[['nb1',10,'Multiplie deux nombres négatifs et observe le signe'],['nb2',10,'Soustrais un nombre négatif'],['nb3',15,'Trouve une fraction égale à 0,75, autre que 3/4']],
+ q:[['Combien vaut −3 + 5 ?',['−8','2','8','−2'],1,'On part de −3 et on avance de 5 : on arrive à 2.'],
+    ['Combien vaut (−2) × (−4) ?',['−8','8','−6','6'],1,'Moins par moins donne plus : 2 × 4 = 8.'],
+    ['Comment s\'écrit 1/4 en pourcentage ?',['14 %','4 %','25 %','40 %'],2,'1 ÷ 4 = 0,25, soit 25 sur 100.']]},
+{id:'algebre',s:'x',t:'Lettres et équations',n:'Équations',w:'alg',d:'Calculer avec des inconnues',
+ r:'Une lettre remplace un nombre. On calcule dans l\'ordre parenthèses, puissances, × ÷, puis + −. Une équation se résout comme une balance.',
+ l:`<p>En maths, une <b>lettre</b> (x, y, a, w…) remplace un nombre : soit inconnu, soit qui peut changer. Écrire 3x veut dire 3 × x : on omet souvent le signe ×, ou on le remplace par un point (3·x).</p>
+<h3>L'ordre des calculs</h3><p>On ne calcule pas de gauche à droite au hasard. L'ordre est fixe :</p>
+<div class="fx">( ) &nbsp;→&nbsp; puissances &nbsp;→&nbsp; × et ÷ &nbsp;→&nbsp; + et −</div>
+<p>Ainsi 2 + 3 × 4 = 2 + 12 = 14, mais (2 + 3) × 4 = 20.</p>
+<h3>Remplacer une lettre</h3><p>Si x = 3, alors 2x + 1 = 2 × 3 + 1 = 7. On dit qu'on <b>substitue</b> la valeur.</p>
+<h3>Résoudre une équation</h3><p>Une <b>équation</b> est une balance à l'équilibre. Pour trouver x, on fait la même opération des deux côtés jusqu'à l'isoler :</p>
+<div class="fx">3x + 2 = 11 &nbsp;⟶&nbsp; 3x = 9 &nbsp;⟶&nbsp; x = 3</div>
+<h3>Les indices</h3><p>Quand il y a beaucoup de nombres du même genre, on les numérote : x₁, x₂, x₃ se lisent « x un, x deux, x trois ». xᵢ désigne « le i-ème ». Le lexique contient un guide pour lire tous les symboles.</p>
+<div class="ia"><b>Dans l'IA.</b> Les formules des modèles s'écrivent avec des lettres : w pour les poids, x pour les entrées, b pour le biais. Comprendre « y = w₁x₁ + w₂x₂ + b », c'est déjà lire la formule d'un neurone.</div>`,
+ ch:[['al1',15,'Isole x dans une équation avec les boutons'],['al2',10,'Trouve la solution en équilibrant la balance avec le curseur'],['al3',25,'Résous les quatre équations']],
+ q:[['Combien vaut 2 + 3 × 4 ?',['20','14','24','9'],1,'La multiplication passe avant l\'addition : 2 + 12.'],
+    ['Si x = 3, combien vaut 2x² ?',['36','18','12','9'],1,'Puissance d\'abord : x² = 9, puis 2 × 9 = 18.'],
+    ['Quelle est la solution de x + 5 = 12 ?',['17','7','−7','60'],1,'On retire 5 des deux côtés : x = 7.']]}];
+
+const LLM={id:'llm',s:'AI',t:'Comment fonctionne une IA',n:'Synthèse',w:'llm',d:'Tout assembler : ChatGPT et Claude de A à Z',
+ r:'Un modèle de langage prédit le mot suivant, encore et encore, grâce à des vecteurs, de l\'attention, des couches et un softmax.',
+ l:`<p>Tu as maintenant toutes les pièces. Voici le trajet complet d'une phrase dans un modèle comme ChatGPT, Claude ou Gemini. Navigue dans les six étapes ci-contre en même temps que tu lis.</p>
+<h3>1. Le texte devient des nombres</h3><p>Le texte est découpé en <b>tokens</b>, chacun remplacé par un <a href="#vecteurs">vecteur</a>. Des mots au sens proche ont des vecteurs proches.</p>
+<h3>2. Les mots se regardent</h3><p>Grâce à l'<a href="#attention">attention</a>, chaque mot calcule des <a href="#vecteurs">produits scalaires</a> avec les autres et un <a href="#softmax">softmax</a> décide lesquels écouter. C'est ce qui permet de savoir à quoi renvoie « il » ou « ce ».</p>
+<h3>3. Des dizaines d'étages</h3><p>Chaque étage applique des <a href="#matrices">matrices</a> suivies de <a href="#activations">fonctions d'activation</a>. Les premiers étages repèrent la grammaire, les suivants le sens, puis le raisonnement.</p>
+<h3>4. Le choix du mot suivant</h3><p>Le dernier étage donne un score par mot possible ; le <a href="#softmax">softmax</a> en fait des <a href="#probabilites">probabilités</a>. On tire un mot, on l'ajoute, et on recommence. Une réponse de 500 mots, c'est 500 tours de cette boucle.</p>
+<h3>5. Comment le modèle a appris</h3><p>Au départ, les milliards de nombres des matrices (les <b>paramètres</b>) sont tirés au hasard selon une <a href="#probabilites">loi normale</a>. On montre au modèle des milliers de milliards de mots de textes. À chaque fois, il devine le mot suivant ; la <a href="#neurone">perte d'entropie croisée</a> −ln p mesure son erreur. La <a href="#reseau">rétropropagation</a> calcule le <a href="#gradient">gradient</a> grâce à la <a href="#derivees">règle de la chaîne</a>, et chaque paramètre fait un petit pas de descente. Répété des milliards de fois, sur des milliers de processeurs pendant des mois.</p>
+<h3>6. Pour devenir un assistant</h3><p>Un modèle qui sait seulement continuer du texte n'est pas encore un assistant. On continue donc l'entraînement sur des exemples de bonnes conversations, puis avec des retours humains qui notent les réponses. C'est toujours la même mathématique : une perte, un gradient, des petits pas.</p>
+<div class="ia"><b>Ce que tu sais maintenant.</b> Une IA comme celle-ci n'est pas magique : c'est une immense fonction faite de produits scalaires, de matrices, d'exponentielles et de probabilités, réglée par descente de gradient. Ce qui la rend impressionnante, c'est l'échelle : des centaines de milliards de paramètres et une bibliothèque entière de textes.</div>`,
+ ch:[['ll1',20,'Fais écrire une phrase complète au modèle, jusqu\'au point'],['ll2',15,'Génère avec une température très basse (≤ 0,3) : le modèle devient prévisible'],['ll3',15,'Parcours les six étapes du calcul']],
+ q:[['Que calcule un modèle de langage à chaque étape ?',['La réponse entière d\'un coup','Les probabilités du token suivant','La traduction de chaque mot','Une recherche sur Internet'],1,'Il produit une distribution de probabilité, puis on tire un token.'],
+    ['Sous quelle forme un mot est-il représenté à l\'intérieur du modèle ?',['Une image','Un vecteur de nombres (embedding)','Une lettre','Une phrase'],1,'Chaque token devient un vecteur de plusieurs milliers de nombres.'],
+    ['Quel mécanisme permet à un mot de tenir compte des autres mots ?',['La température','L\'attention','Le déterminant','La loi normale'],1,'softmax(QKᵀ / √d) · V.'],
+    ['Comment le modèle apprend-il ?',['On lui écrit des règles à la main','Il ajuste ses paramètres par descente de gradient pour réduire sa perte','Il apprend par cœur Internet','Il copie les réponses d\'humains en direct'],1,'Rétropropagation pour obtenir le gradient, puis un petit pas pour chaque paramètre.'],
+    ['Que sont les « paramètres » d\'un modèle ?',['Les réglages de l\'utilisateur','Les nombres de ses matrices (poids et biais), appris pendant l\'entraînement','Le nombre de mots du vocabulaire','Les serveurs'],1,'Un modèle de 70 milliards de paramètres contient 70 milliards de tels nombres.'],
+    ['À quoi sert la température quand une IA écrit ?',['À refroidir les processeurs','À régler la part de hasard dans le choix des mots','À accélérer la réponse','À corriger l\'orthographe'],1,'Basse : réponses prévisibles. Haute : réponses plus variées.']]};
+
+const EC={
+nombres:'Les nombres négatifs, c\'est un thermomètre sous zéro ou un compte en banque à découvert. Les fractions, ce sont des parts de pizza : 3/4, c\'est trois parts d\'une pizza coupée en quatre.',
+algebre:'Une lettre, c\'est une boîte qui contient un nombre qu\'on ne connaît pas encore. Une équation, c\'est une balance à l\'équilibre : tant qu\'on fait la même chose des deux côtés, elle reste équilibrée.',
+repere:'Un repère, c\'est comme la bataille navale ou un plan de ville : deux nombres suffisent pour dire où se trouve un point.',
+fonctions:'Une fonction, c\'est un distributeur : tu mets une pièce (l\'entrée), il rend une boisson (la sortie). Une droite, c\'est une route à pente constante.',
+puissances:'Une puissance, c\'est une multiplication répétée, comme une rumeur que chaque personne raconte à deux autres. Σ, c\'est simplement une façon courte d\'écrire « additionne tout ça ».',
+trigo:'Imagine une aiguille d\'horloge de longueur 1. Le cosinus dit à quel point elle pointe vers la droite, le sinus à quel point elle pointe vers le haut.',
+exponentielle:'L\'exponentielle, c\'est la croissance qui s\'emballe, comme des intérêts composés. Le logarithme fait l\'inverse : il répond à « combien de fois faut-il multiplier ? ».',
+hasard:'Une probabilité, c\'est une chance exprimée entre 0 et 1. Un seul lancer de dé est imprévisible, mais mille lancers se comportent de façon très régulière.',
+statistiques:'La moyenne, c\'est la note moyenne de la classe. L\'écart-type dit si tout le monde a eu à peu près la même note, ou si les notes sont très éparpillées.',
+vecteurs:'Un vecteur, c\'est une fiche descriptive en nombres. Un film peut s\'écrire (action 8, romance 2, humour 5). Deux films aux fiches semblables se ressemblent : c\'est ce que mesure le produit scalaire.',
+matrices:'Une matrice, c\'est une recette qui mélange les ingrédients d\'un vecteur pour en fabriquer un nouveau. Dans un réseau, chaque couche est une recette dont les proportions sont apprises.',
+derivees:'La dérivée, c\'est le compteur de vitesse d\'une fonction : elle dit si ça monte ou si ça descend, et à quelle allure, à l\'endroit où tu te trouves.',
+gradient:'Tu es en montagne, dans le brouillard, et tu veux descendre. Tu tâtes le sol du pied et tu fais un pas là où ça descend le plus. Puis tu recommences : c\'est toute la méthode.',
+probabilites:'Le théorème de Bayes, c\'est le raisonnement du détective : il part d\'un soupçon et le révise à chaque indice, en tenant compte de ce qui est courant ou rare.',
+activations:'Un neurone ressemble à un interrupteur à variateur : sous un seuil il reste presque éteint, au-dessus il s\'allume. La fonction d\'activation décrit ce variateur.',
+neurone:'Un neurone artificiel est un petit juge : il donne une importance (un poids) à chaque indice, additionne, puis rend un verdict entre 0 et 1. Apprendre, c\'est corriger ces importances après chaque erreur.',
+softmax:'Le softmax transforme des notes brutes en pourcentages, comme un sondage : chaque candidat reçoit une part, et le total fait 100 %.',
+reseau:'Un réseau, c\'est une équipe de petits juges sur plusieurs étages : chacun repère un détail simple, et l\'étage suivant combine ces détails en idées plus riches.',
+attention:'Pour comprendre « il » dans « le chat mange car il a faim », tu regardes les autres mots pour savoir de qui on parle. L\'attention fait ça : chaque mot va chercher les mots qui l\'éclairent.',
+llm:'Un modèle comme ChatGPT ou Claude fait une seule chose, extrêmement bien : deviner le mot suivant, encore et encore. Tout ce que tu as appris sert à rendre cette devinette excellente.'};
+
+const LS=[['× ou ·','« fois »','Multiplication. 3x signifie aussi 3 × x.'],['x²','« x au carré »','x × x.'],['√x','« racine carrée de x »','Le nombre qui, au carré, donne x.'],['xᵢ','« x indice i »','La i-ème valeur d\'une liste x₁, x₂, x₃…'],
+['Σ','« somme »','Additionner tous les termes indiqués.'],['≈','« environ égal »','Valeur arrondie.'],['≠','« différent de »',''],['< , >','« plus petit, plus grand que »',''],['f(x)','« f de x »','La sortie de la fonction f pour l\'entrée x.'],
+['f′(x)','« f prime de x »','La dérivée de f.'],['∂L/∂w','« d rond L sur d rond w »','Dérivée partielle de L par rapport à w.'],['∇L','« nabla L » ou « gradient de L »','Le vecteur de toutes les dérivées partielles.'],
+['‖a‖','« norme de a »','Longueur du vecteur a.'],['a · b','« a scalaire b »','Produit scalaire de deux vecteurs.'],['Wᵀ','« W transposée »','La matrice W retournée : lignes et colonnes échangées.'],
+['e','« e »','Constante ≈ 2,718.'],['ln','« logarithme népérien »','Réciproque de l\'exponentielle.'],['θ','« thêta »','Un angle, ou l\'ensemble des paramètres d\'un modèle.'],['η','« êta »','Le taux d\'apprentissage.'],
+['σ','« sigma »','La sigmoïde, ou l\'écart-type selon le contexte.'],['μ','« mu »','Une moyenne.'],['P(A | B)','« probabilité de A sachant B »','Probabilité conditionnelle.'],['←','« reçoit »','Remplacer une valeur par une nouvelle.'],['→','« tend vers »','S\'approche de, ou devient.']];
+
+/* ---------- content ---------- */
+
+const FD=[
+{id:'repere',s:'xy',t:'Repère et distances',n:'Repère',w:'rep',d:'Placer des points, mesurer des écarts',
+ r:'Un point du plan est un couple (x ; y). La distance entre deux points vient de Pythagore : √(Δx² + Δy²).',
+ l:`<p>Un <b>repère</b> est formé de deux axes perpendiculaires qui se croisent à l'origine O. Chaque point est repéré par deux nombres : son <b>abscisse</b> x (horizontale) et son <b>ordonnée</b> y (verticale). On écrit A (x ; y).</p>
+<p>Les nombres négatifs indiquent la gauche (pour x) ou le bas (pour y).</p>
+<h3>Le théorème de Pythagore</h3><p>Dans un triangle rectangle, le carré du grand côté (l'hypoténuse) vaut la somme des carrés des deux autres.</p>
+<div class="fx">a² + b² = c²</div>
+<p>Entre deux points A et B, on forme le triangle jaune : un côté horizontal Δx, un côté vertical Δy. D'où la distance :</p>
+<div class="fx">AB = √( (x<sub>B</sub> − x<sub>A</sub>)² + (y<sub>B</sub> − y<sub>A</sub>)² )</div>
+<div class="ia"><b>Dans l'IA.</b> Chaque donnée est un point dans un espace. Deux exemples proches (distance faible) se ressemblent. C'est le principe des « plus proches voisins » et la base de la notion de norme d'un vecteur.</div>`,
+ ch:[['rp1',20,'Place A et B à une distance d\'exactement 5, sans les aligner sur un axe'],['rp2',10,'Place B en bas à gauche de l\'origine (x < 0 et y < 0)']],
+ q:[['Quelle est la distance entre (0 ; 0) et (6 ; 8) ?',['14','10','48','√14'],1,'√(36 + 64) = √100 = 10.'],
+    ['Quelles sont les coordonnées du point situé 2 unités à gauche et 3 unités au-dessus de l\'origine ?',['(2 ; 3)','(−2 ; 3)','(3 ; −2)','(−3 ; 2)'],1,'Gauche = x négatif, haut = y positif.'],
+    ['Que dit le théorème de Pythagore ?',['a + b = c','a² + b² = c²','a × b = c²','a² − b² = c'],1,'Valable dans tout triangle rectangle, c étant l\'hypoténuse.']]},
+{id:'fonctions',s:'f',t:'Fonctions et droites',n:'Fonctions',w:'fn',d:'Une entrée, une sortie',
+ r:'Une fonction associe une sortie f(x) à chaque entrée x. La droite y = ax + b a pour pente a.',
+ l:`<p>Une <b>fonction</b> est une machine : on lui donne un nombre x, elle rend un nombre f(x). Son <b>graphe</b> rassemble tous les points (x ; f(x)).</p>
+<h3>Les droites</h3><div class="fx">f(x) = a·x + b</div>
+<p><b>a</b> est la <b>pente</b> : quand x avance de 1, y monte de a (triangle jaune). Si a &gt; 0 la droite monte, si a &lt; 0 elle descend, si a = 0 elle est horizontale. <b>b</b> est l'<b>ordonnée à l'origine</b> : la valeur en x = 0.</p>
+<h3>Résoudre une équation</h3><p>Chercher où f(x) = 0, c'est trouver où le graphe coupe l'axe horizontal. Pour une droite : a·x + b = 0 donne x = −b / a.</p>
+<h3>La parabole</h3><p>f(x) = a·x² + b est une courbe en U, ouverte vers le haut si a &gt; 0 et vers le bas si a &lt; 0. Son point le plus bas est un <b>minimum</b> : retiens cette forme, on la retrouve partout en apprentissage.</p>
+<div class="ia"><b>Dans l'IA.</b> Un modèle est une fonction : il reçoit une donnée et rend une prédiction. Une couche de neurones commence par un calcul « a·x + b » en version multidimensionnelle, et la perte a souvent une forme de parabole qu'on cherche à minimiser.</div>`,
+ ch:[['fn1',10,'Rends la droite horizontale (fonction constante)'],['fn2',20,'Fais passer la droite par le point (2 ; 3) avec une pente non nulle'],['fn3',10,'Retourne la parabole vers le bas']],
+ q:[['Quelle est la pente de la droite y = 3x − 2 ?',['−2','3','1','3/2'],1,'Le coefficient devant x est la pente.'],
+    ['Si f(x) = 2x + 1, combien vaut f(4) ?',['9','7','6','10'],0,'2 × 4 + 1 = 9.'],
+    ['Quelle est la solution de 2x − 6 = 0 ?',['x = −3','x = 3','x = 6','x = 12'],1,'2x = 6 donc x = 3.']]},
+{id:'puissances',s:'xⁿ',t:'Puissances et sommes Σ',n:'Puissances',w:'sum',d:'Écrire court des calculs longs',
+ r:'xⁿ multiplie x par lui-même n fois, √x = x^(1/2), et Σ signifie « additionner tous les termes ».',
+ l:`<p>Une <b>puissance</b> est une multiplication répétée : 2⁵ = 2 × 2 × 2 × 2 × 2 = 32.</p>
+<div class="fx">x⁰ = 1 &nbsp;&nbsp; x⁻ⁿ = 1 / xⁿ &nbsp;&nbsp; xᵃ · xᵇ = xᵃ⁺ᵇ &nbsp;&nbsp; √x = x<sup>1/2</sup></div>
+<p>La <b>racine carrée</b> défait le carré : √25 = 5 car 5² = 25.</p>
+<h3>Le symbole Σ (sigma)</h3><p>Il remplace une longue addition. On lit : « somme, pour i allant de 1 à n, de … ».</p>
+<div class="fx">Σ<sub>i=1</sub><sup>n</sup> i = 1 + 2 + 3 + … + n = n(n + 1) / 2</div>
+<p>Essaie les quatre suites : la somme de i grossit régulièrement, celle de 2ⁱ explose, et celle de (1/2)ⁱ se rapproche de 1 sans jamais l'atteindre.</p>
+<div class="ia"><b>Dans l'IA.</b> Le produit scalaire s'écrit Σ aᵢ bᵢ, une moyenne s'écrit (1/n) Σ xᵢ, et le softmax divise par Σ e<sup>zⱼ</sup>. Les carrés apparaissent dans les normes et les erreurs quadratiques. Savoir lire Σ, c'est savoir lire les formules des articles de recherche.</div>`,
+ ch:[['pw1',15,'Calcule 1 + 2 + … + 10 (l\'astuce du jeune Gauss)'],['pw2',15,'Montre que Σ (1/2)ⁱ s\'approche de 1 (au moins 12 termes)'],['pw3',10,'Fais exploser Σ 2ⁱ avec 20 termes']],
+ q:[['Combien vaut 2⁻¹ ?',['−2','0,5','1','−0,5'],1,'2⁻¹ = 1 / 2¹ = 0,5.'],
+    ['Combien vaut Σ<sub>i=1</sub><sup>4</sup> i ?',['4','10','24','16'],1,'1 + 2 + 3 + 4 = 10.'],
+    ['Combien vaut 10⁰ ?',['0','10','1','Ce n\'est pas défini'],2,'Toute puissance 0 d\'un nombre non nul vaut 1.']]},
+{id:'trigo',s:'θ',t:'Cosinus et sinus',n:'Trigonométrie',w:'trig',d:'Les angles en nombres',
+ r:'Sur le cercle de rayon 1, cos θ est l\'abscisse et sin θ l\'ordonnée du point d\'angle θ.',
+ l:`<p>Le <b>cercle trigonométrique</b> a pour rayon 1 et pour centre l'origine. Un angle θ, mesuré depuis l'axe horizontal dans le sens inverse des aiguilles d'une montre, désigne un point du cercle.</p>
+<div class="fx">point = (cos θ ; sin θ) &nbsp;&nbsp; cos²θ + sin²θ = 1</div>
+<p>Le <b>cosinus</b> est l'abscisse du point, le <b>sinus</b> son ordonnée. La deuxième formule est Pythagore appliqué au rayon.</p>
+<h3>Valeurs à connaître</h3><p>cos 0° = 1 (même direction), cos 90° = 0 (perpendiculaire), cos 180° = −1 (direction opposée), cos 60° = 0,5.</p>
+<h3>Degrés et radians</h3><div class="fx">180° = π rad ≈ 3,14 rad</div>
+<p>Les mathématiciens et les programmes (Math.cos en JavaScript, numpy.cos en Python) utilisent les radians.</p>
+<div class="ia"><b>Dans l'IA.</b> Le cosinus de l'angle entre deux vecteurs mesure leur ressemblance : c'est la similarité cosinus. Les matrices de rotation utilisent cos et sin, et les Transformers encodent la position des mots avec des sinus et cosinus.</div>`,
+ ch:[['tr1',10,'Trouve un angle dont le cosinus vaut 0'],['tr2',10,'Fais valoir le cosinus −1'],['tr3',15,'Place l\'angle sur 60° et vérifie que cos = 0,5']],
+ q:[['Combien vaut cos 0° ?',['0','1','−1','0,5'],1,'Le point est (1 ; 0).'],
+    ['Que vaut cos²θ + sin²θ ?',['0','θ','1','2'],2,'C\'est Pythagore sur un rayon de longueur 1.'],
+    ['Combien font 180° en radians ?',['π','2π','π/2','180'],0,'Un demi-tour vaut π radians.']]},
+{id:'exponentielle',s:'eˣ',t:'Exponentielle et logarithme',n:'Exp et log',w:'exp',d:'Croissance explosive et sa réciproque',
+ r:'eˣ est toujours positif et croît très vite. ln est sa réciproque et transforme les produits en sommes.',
+ l:`<p>Le nombre <b>e ≈ 2,718</b> est une constante comme π. La fonction <b>exponentielle</b> x ↦ eˣ est toujours strictement positive et croît de plus en plus vite.</p>
+<div class="fx">e⁰ = 1 &nbsp;&nbsp; eᵃ⁺ᵇ = eᵃ · eᵇ &nbsp;&nbsp; e⁻ˣ = 1 / eˣ</div>
+<h3>Le logarithme népérien ln</h3><p>Il défait l'exponentielle : ln(eˣ) = x. Son graphe est le reflet de celui de eˣ dans le miroir y = x. Il n'est défini que pour les nombres positifs.</p>
+<div class="fx">ln 1 = 0 &nbsp;&nbsp; ln(a · b) = ln a + ln b &nbsp;&nbsp; ln x &lt; 0 si 0 &lt; x &lt; 1</div>
+<p>Comme une probabilité est entre 0 et 1, son logarithme est négatif. D'où le signe « moins » devant −ln p dans les pertes.</p>
+<div class="ia"><b>Dans l'IA.</b> La sigmoïde et le softmax utilisent eᶻ pour rendre n'importe quel score positif. L'entropie croisée utilise −ln p. Et comme ln transforme les produits en sommes, on additionne des log-probabilités au lieu de multiplier des nombres minuscules.</div>`,
+ ch:[['ex1',10,'Pousse x jusqu\'à ce que eˣ dépasse 20'],['ex2',10,'Trouve un nombre dont le logarithme est négatif'],['ex3',15,'Choisis a et b tels que a × b = 10, puis compare ln a + ln b à ln 10']],
+ q:[['Combien vaut ln(e³) ?',['e³','3','1/3','ln 3'],1,'ln et exp se défont l\'un l\'autre.'],
+    ['Quel est le signe de eˣ ?',['Toujours positif','Toujours négatif','Ça dépend de x','Nul pour x = 0'],0,'Même e⁻¹⁰⁰ est un nombre positif, simplement minuscule.'],
+    ['ln(a × b) est égal à…',['ln a × ln b','ln a + ln b','ln a − ln b','a × ln b'],1,'C\'est la propriété fondamentale du logarithme.']]},
+{id:'hasard',s:'%',t:'Hasard et fréquences',n:'Hasard',w:'dice',d:'Ce que disent les dés',
+ r:'Une probabilité est entre 0 et 1. Sur beaucoup d\'essais, la fréquence observée s\'en rapproche.',
+ l:`<p>Une <b>expérience aléatoire</b> a plusieurs résultats possibles, les <b>issues</b>. Quand elles sont équiprobables :</p>
+<div class="fx">P(événement) = nombre de cas favorables / nombre de cas possibles</div>
+<p>Une probabilité est entre 0 (impossible) et 1 (certain), et les probabilités de toutes les issues somment à 1.</p>
+<h3>La loi des grands nombres</h3><p>Lance un dé 10 fois : les fréquences sont désordonnées. Lance-le 1 000 fois : elles se collent aux probabilités théoriques. Les probabilités décrivent ce qui se passe « en moyenne, sur la durée ».</p>
+<h3>Plusieurs événements</h3><p>Si deux événements sont <b>indépendants</b>, P(A et B) = P(A) × P(B). Avec deux dés, il y a 36 couples ; la somme 7 s'obtient de 6 façons, d'où P = 6/36. La <b>probabilité conditionnelle</b> P(A | B) se lit « probabilité de A sachant que B est arrivé ».</p>
+<div class="ia"><b>Dans l'IA.</b> Les données d'entraînement sont vues comme des tirages au hasard. Le modèle apprend à estimer des probabilités à partir de fréquences observées, exactement comme ici.</div>`,
+ ch:[['ha1',15,'Lance le dé au moins 1 000 fois'],['ha2',15,'Avec deux dés et 500 lancers, observe quelle somme gagne']],
+ q:[['Quelle est la probabilité d\'obtenir 6 avec un dé équilibré ?',['1/6','1/2','6','1/36'],0,'Un cas favorable sur six possibles.'],
+    ['On lance deux pièces. Probabilité d\'obtenir deux fois pile ?',['1/2','1/4','1/3','2'],1,'1/2 × 1/2 = 1/4 : les lancers sont indépendants.'],
+    ['Avec deux dés, quelle somme est la plus probable ?',['12','2','7','Toutes pareilles'],2,'6 couples sur 36 donnent 7 : (1,6), (2,5), (3,4), (4,3), (5,2), (6,1).']]},
+{id:'statistiques',s:'x̄',t:'Moyenne et écart-type',n:'Statistiques',w:'stat',d:'Résumer des données en deux nombres',
+ r:'La moyenne situe le centre des données. L\'écart-type mesure leur dispersion autour de ce centre.',
+ l:`<p>La <b>moyenne</b> est la somme des valeurs divisée par leur nombre. C'est le point d'équilibre des données.</p>
+<div class="fx">x̄ = (1/n) · Σ xᵢ</div>
+<h3>Mesurer la dispersion</h3><p>On regarde l'écart de chaque valeur à la moyenne (traits orange). Comme les écarts positifs et négatifs s'annulent, on les met au carré : c'est la <b>variance</b>. Sa racine est l'<b>écart-type</b> σ, dans la même unité que les données.</p>
+<div class="fx">Var = (1/n) · Σ (xᵢ − x̄)² &nbsp;&nbsp; σ = √Var</div>
+<p>Des valeurs serrées donnent un petit σ ; des valeurs éparpillées un grand σ.</p>
+<div class="ia"><b>Dans l'IA.</b> Avant l'entraînement, on <b>normalise</b> les données : on soustrait la moyenne et on divise par σ, pour que toutes les variables aient la même échelle. Les couches LayerNorm des Transformers font exactement ce calcul à chaque étape.</div>`,
+ ch:[['st1',10,'Resserre les valeurs : écart-type < 0,3'],['st2',20,'Garde une moyenne de 0 avec un écart-type > 2']],
+ q:[['Quelle est la moyenne de 2, 4 et 6 ?',['4','12','6','3'],0,'(2 + 4 + 6) / 3 = 4.'],
+    ['Quel est l\'écart-type de 5, 5, 5 ?',['5','0','1','15'],1,'Aucune valeur ne s\'écarte de la moyenne.'],
+    ['L\'écart-type est…',['la racine carrée de la variance','le carré de la moyenne','la plus grande valeur','la moyenne des valeurs absolues'],0,'σ = √Var, ce qui le remet dans l\'unité des données.']]}];
+FD.forEach(m=>m.k='f');
+const PR={trigo:['repere'],exponentielle:['fonctions','puissances'],statistiques:['puissances'],
+ vecteurs:['repere','puissances','trigo'],matrices:['vecteurs','fonctions'],derivees:['fonctions'],gradient:['derivees','vecteurs'],
+ probabilites:['hasard','statistiques','exponentielle'],activations:['fonctions','exponentielle','derivees'],neurone:['activations','gradient','exponentielle'],
+ softmax:['exponentielle','puissances','probabilites'],reseau:['neurone','matrices','derivees'],attention:['vecteurs','matrices','softmax']};
+const RC={vecteurs:'Un vecteur est une liste de nombres. Le produit scalaire mesure si deux vecteurs vont dans le même sens.',
+ matrices:'Une matrice transforme des vecteurs : dans y = Wx, chaque sortie est le produit scalaire d\'une ligne de W avec x.',
+ derivees:'La dérivée est la pente locale. La règle de la chaîne multiplie les dérivées des fonctions emboîtées.',
+ gradient:'On ajuste les paramètres par petits pas opposés au gradient : θ ← θ − η∇L.',
+ probabilites:'Bayes met à jour une croyance. La loi normale décrit des valeurs groupées autour d\'une moyenne.',
+ activations:'Une fonction non linéaire (sigmoïde, ReLU…) suit la somme pondérée de chaque neurone.',
+ neurone:'Un neurone calcule σ(w·x + b) et apprend en minimisant l\'entropie croisée.',
+ softmax:'Le softmax transforme des scores en probabilités qui somment à 1. La perte vaut −ln p de la bonne classe.',
+ reseau:'Les couches cachées permettent des frontières courbes. La rétropropagation calcule tous les gradients.',
+ attention:'Chaque mot pondère les autres par softmax(q·k / √d).'};
+const SN={vecteurs:'Vecteurs',matrices:'Matrices',derivees:'Dérivées',gradient:'Gradient',probabilites:'Probabilités',activations:'Activations',neurone:'Neurone',softmax:'Softmax',reseau:'Réseau',attention:'Attention'};
+const LX=[['Abscisse, ordonnée','Les deux coordonnées (x ; y) d\'un point dans un repère.','repere'],['Distance','Longueur du segment entre deux points, √(Δx² + Δy²).','repere'],
+['Fonction','Règle qui associe une sortie f(x) à chaque entrée x.','fonctions'],['Pente','De combien y augmente quand x augmente de 1. Pour y = ax + b, c\'est a.','fonctions'],
+['Puissance','Multiplication répétée : xⁿ = x × x × … × x.','puissances'],['Σ (sigma)','Symbole de la somme : Σ xᵢ = x₁ + x₂ + … + xₙ.','puissances'],
+['Cosinus, sinus','Abscisse et ordonnée du point d\'angle θ sur le cercle de rayon 1.','trigo'],['Radian','Unité d\'angle : π rad = 180°.','trigo'],
+['Exponentielle','Fonction eˣ, toujours positive, à croissance très rapide (e ≈ 2,718).','exponentielle'],['Logarithme (ln)','Réciproque de l\'exponentielle ; transforme les produits en sommes.','exponentielle'],
+['Probabilité','Nombre entre 0 et 1 qui mesure la chance qu\'un événement se produise.','hasard'],['Loi des grands nombres','Sur beaucoup d\'essais, la fréquence observée tend vers la probabilité.','hasard'],
+['Moyenne','Somme des valeurs divisée par leur nombre.','statistiques'],['Écart-type','Mesure de dispersion : racine de la moyenne des carrés des écarts.','statistiques'],['Normalisation','Soustraire la moyenne et diviser par l\'écart-type.','statistiques'],
+['Vecteur','Liste ordonnée de nombres, vue comme une flèche.','vecteurs'],['Norme','Longueur d\'un vecteur : ‖a‖ = √(Σ aᵢ²).','vecteurs'],['Produit scalaire','Σ aᵢbᵢ ; grand si deux vecteurs vont dans le même sens.','vecteurs'],
+['Similarité cosinus','cos de l\'angle entre deux vecteurs, entre −1 et 1.','vecteurs'],['Embedding','Vecteur qui représente un mot ou un objet ; des sens proches donnent des vecteurs proches.','vecteurs'],
+['Matrice','Tableau de nombres qui transforme des vecteurs.','matrices'],['Déterminant','Facteur par lequel une matrice multiplie les aires.','matrices'],['Couche dense','Calcul y = Wx + b suivi d\'une activation.','matrices'],
+['Dérivée','Pente de la tangente : vitesse de variation de f.','derivees'],['Dérivée partielle','Dérivée par rapport à une variable, les autres restant fixes.','derivees'],['Règle de la chaîne','(f ∘ g)′ = f′(g) · g′ ; base de la rétropropagation.','derivees'],
+['Gradient','Vecteur des dérivées partielles ; pointe vers la plus forte montée.','gradient'],['Taux d\'apprentissage','Taille η des pas de la descente de gradient.','gradient'],['Momentum','Élan qui accumule les gradients passés.','gradient'],['Perte','Nombre qui mesure l\'erreur du modèle ; on la minimise.','gradient'],
+['Théorème de Bayes','P(A|B) = P(B|A) · P(A) / P(B).','probabilites'],['Loi normale','Distribution en cloche définie par μ et σ.','probabilites'],
+['Fonction d\'activation','Fonction non linéaire appliquée après la somme pondérée.','activations'],['Sigmoïde','σ(z) = 1 / (1 + e⁻ᶻ), entre 0 et 1.','activations'],['ReLU','max(0, z).','activations'],['Gradient évanescent','Gradients qui s\'éteignent en traversant les couches.','activations'],
+['Neurone artificiel','Calcule σ(w·x + b).','neurone'],['Frontière de décision','Là où le modèle hésite (p = 0,5).','neurone'],['Entropie croisée','Perte −ln p de la bonne réponse.','neurone'],
+['Logit','Score brut avant le softmax.','softmax'],['Softmax','Transforme des scores en probabilités qui somment à 1.','softmax'],['Température','Divise les logits ; haute = réponses plus variées.','softmax'],
+['Couche cachée','Couche entre l\'entrée et la sortie.','reseau'],['Rétropropagation','Calcul de tous les gradients par la règle de la chaîne, de la sortie vers l\'entrée.','reseau'],['Époque','Un passage complet sur les données d\'entraînement.','reseau'],['Surapprentissage','Le modèle apprend par cœur et généralise mal.','reseau'],
+['Attention','softmax(QKᵀ / √d) · V : chaque mot pondère les autres.','attention'],['Requête, clé, valeur','Les trois vecteurs q, k, v produits par chaque mot.','attention'],['Transformer','Architecture des grands modèles de langage, faite de couches d\'attention.','attention']];
+
+const IA=[
+{id:'vecteurs',s:'v',t:'Vecteurs',w:'vec',d:'Le langage de base des données',
+ l:`<p>Un vecteur est une liste de nombres. Pour une IA, tout devient vecteur : un pixel, une phrase, un utilisateur. On peut le voir comme une flèche dans l'espace.</p>
+<div class="fx">a = (a₁, a₂, …, aₙ) &nbsp;&nbsp; ‖a‖ = √(a₁² + a₂² + … + aₙ²)</div>
+<h3>Le produit scalaire mesure l'accord</h3><p>On multiplie les composantes deux à deux puis on additionne. Le résultat est grand si les flèches vont dans le même sens, nul si elles sont perpendiculaires, négatif si elles s'opposent.</p>
+<div class="fx">a · b = a₁b₁ + a₂b₂ + … = ‖a‖ ‖b‖ cos θ</div>
+<p>En divisant par les longueurs, on obtient la <b>similarité cosinus</b>, entre −1 et 1, qui ne dépend que de l'angle.</p>
+<div class="ia"><b>Dans l'IA.</b> Les modèles de langage transforment chaque mot en un vecteur de plusieurs milliers de dimensions (un « embedding »). Des mots proches par le sens ont des vecteurs proches : leur cosinus est élevé. La recherche sémantique repose entièrement là-dessus.</div>`,
+ ch:[['vec1',15,'Rends a et b perpendiculaires (cos θ ≈ 0)'],['vec2',15,'Rends-les quasi identiques en direction (cos θ > 0,995)'],['vec3',15,'Fais-les pointer en sens opposés (cos θ < −0,995)']],
+ q:[['Que vaut le produit scalaire de (2, 3) et (4, −1) ?',['5','11','8','−3'],0,'2×4 + 3×(−1) = 8 − 3 = 5.'],
+    ['Deux embeddings ont une similarité cosinus de 0. Cela veut dire que…',['leurs directions sont sans rapport (orthogonales)','ce sont les mêmes mots','ils ont des sens opposés','ils ont la même longueur'],0,'cos θ = 0 ⇔ θ = 90° : les vecteurs sont orthogonaux.'],
+    ['Quelle est la norme du vecteur (3, 4) ?',['7','5','12','25'],1,'√(9 + 16) = √25 = 5.']]},
+{id:'matrices',s:'W',t:'Matrices',w:'mat',d:'Transformer l\'espace',
+ l:`<p>Une matrice est un tableau de nombres qui <b>transforme</b> des vecteurs : elle peut tourner, étirer, cisailler ou écraser l'espace. Ses colonnes indiquent où atterrissent les vecteurs de base î et ĵ.</p>
+<div class="fx">W x = [a b ; c d] (x₁ ; x₂) = (a·x₁ + b·x₂ ; c·x₁ + d·x₂)</div>
+<p>Chaque composante du résultat est un produit scalaire entre une ligne de W et le vecteur x.</p>
+<h3>Le déterminant mesure l'étirement des aires</h3><div class="fx">dét(W) = a·d − b·c</div>
+<p>S'il vaut 2, les aires doublent. S'il vaut 0, le plan est écrasé sur une droite : de l'information est perdue et on ne peut pas revenir en arrière. S'il est négatif, l'espace est retourné comme dans un miroir.</p>
+<div class="ia"><b>Dans l'IA.</b> Une couche d'un réseau de neurones calcule <b>y = Wx + b</b>. Les milliards de « paramètres » d'un grand modèle sont, pour l'essentiel, les nombres de ces matrices W. Les GPU sont des machines à multiplier des matrices.</div>`,
+ ch:[['mat1',15,'Trouve une matrice qui écrase le plan (dét = 0)'],['mat2',20,'Fabrique une rotation de 90° avec les curseurs'],['mat3',15,'Retourne l\'espace (dét < 0)']],
+ q:[['Que calcule une couche dense d\'un réseau de neurones ?',['y = Wx + b','y = x²','y = W / x','y = x · x'],0,'Une transformation linéaire (Wx) puis un décalage (b), suivis d\'une activation.'],
+    ['W est de taille 3 × 4. Combien de composantes doit avoir x pour calculer Wx ?',['3','4','12','7'],1,'Le nombre de colonnes de W (4) doit égaler la taille de x. Le résultat aura 3 composantes.'],
+    ['Que signifie dét(W) = 0 ?',['W ne change rien','L\'espace est écrasé dans une dimension inférieure','Les aires doublent','W est une rotation'],1,'Des vecteurs différents ont la même image : la transformation n\'est pas réversible.']]},
+{id:'derivees',s:'∂',t:'Dérivées',w:'der',d:'La pente qui guide l\'apprentissage',
+ l:`<p>La dérivée d'une fonction en un point est la pente de sa tangente : elle dit de combien la sortie bouge quand on pousse un peu l'entrée.</p>
+<div class="fx">f′(x) = lim<sub>h→0</sub> [ f(x + h) − f(x) ] / h</div>
+<p>Réduis l'écart h dans le graphique : la sécante orange se colle à la tangente.</p>
+<h3>La règle de la chaîne</h3><p>Quand des fonctions sont emboîtées, les dérivées se multiplient. C'est la formule la plus importante de l'apprentissage profond.</p>
+<div class="fx">(f ∘ g)′(x) = f′(g(x)) · g′(x)</div>
+<p>Avec plusieurs variables, on dérive par rapport à chacune en gardant les autres fixes : ce sont les <b>dérivées partielles</b> ∂f/∂x.</p>
+<div class="ia"><b>Dans l'IA.</b> Un réseau est une longue chaîne de fonctions. Pour savoir comment modifier chaque poids, on applique la règle de la chaîne de la sortie vers l'entrée : c'est la rétropropagation.</div>`,
+ ch:[['der1',15,'Trouve un point où la pente est nulle'],['der2',15,'Rends h minuscule (≤ 0,02) : la sécante rejoint la tangente'],['der3',20,'Sigmoïde : trouve où sa pente devient presque nulle (< 0,02)']],
+ q:[['Que vaut la dérivée de x² en x = 3 ?',['9','6','3','2'],1,'(x²)′ = 2x, donc 2 × 3 = 6.'],
+    ['Que vaut la dérivée de f(g(x)) ?',['f′(x) · g′(x)','f′(g(x)) · g′(x)','f(g′(x))','f′(x) + g′(x)'],1,'La règle de la chaîne : dérivée externe évaluée en g(x), fois dérivée interne.'],
+    ['Pourquoi la règle de la chaîne est-elle centrale en IA ?',['Elle accélère les GPU','Elle permet de calculer le gradient couche par couche (rétropropagation)','Elle remplace les matrices','Elle évite le surapprentissage'],1,'Chaque couche multiplie sa dérivée locale au signal d\'erreur venu de la couche suivante.']]},
+{id:'gradient',s:'∇',t:'Descente de gradient',w:'gd',d:'Descendre la montagne de l\'erreur',
+ l:`<p>La <b>perte</b> L mesure à quel point le modèle se trompe. Elle dépend de tous les poids : c'est un paysage avec des collines et des vallées. Apprendre, c'est trouver le fond d'une vallée.</p>
+<p>Le <b>gradient</b> rassemble toutes les dérivées partielles. Il pointe vers la plus forte montée, donc on fait un pas dans la direction opposée (flèche noire).</p>
+<div class="fx">∇L = (∂L/∂x, ∂L/∂y) &nbsp;&nbsp; θ ← θ − η · ∇L(θ)</div>
+<h3>Le taux d'apprentissage η</h3><p>Trop petit : on avance à pas de fourmi. Trop grand : on rebondit d'une paroi à l'autre, voire on s'envole. Le <b>momentum</b> ajoute de l'élan, comme une bille lourde, ce qui aide dans les vallées étroites.</p>
+<div class="ia"><b>Dans l'IA.</b> Entraîner GPT ou Claude revient à répéter ce pas des millions de fois dans un paysage à des milliards de dimensions. L'optimiseur Adam, le plus utilisé, est une descente de gradient avec momentum et un η adapté à chaque poids.</div>`,
+ ch:[['gd1',20,'Bol : atteins le minimum (perte < 0,001) en 20 pas au plus'],['gd2',15,'Fais exploser l\'entraînement avec un η trop grand'],['gd3',25,'Deux creux : trouve le creux le plus profond (à gauche)']],
+ q:[['Dans quelle direction pointe le gradient ?',['Vers la plus forte descente','Vers la plus forte montée','Toujours vers l\'origine','Au hasard'],1,'C\'est pour ça qu\'on soustrait le gradient : on va dans le sens opposé.'],
+    ['Que se passe-t-il si le taux d\'apprentissage est trop grand ?',['L\'entraînement oscille ou diverge','Il converge plus précisément','Rien','Le modèle devient plus petit'],0,'Les pas dépassent le fond de la vallée et peuvent s\'amplifier.'],
+    ['Quel est le gradient de f(x, y) = x² + 3y² en (1, 1) ?',['(2, 6)','(1, 3)','(2, 3)','(4, 1)'],0,'∂f/∂x = 2x = 2 et ∂f/∂y = 6y = 6.']]},
+{id:'probabilites',s:'P',t:'Probabilités',w:'prob',d:'Raisonner avec l\'incertain',
+ l:`<p>Une IA ne sait jamais rien à coup sûr : elle attribue des probabilités. Une probabilité est un nombre entre 0 et 1, et les probabilités de toutes les issues possibles somment à 1.</p>
+<h3>Le théorème de Bayes</h3><p>Il met à jour une croyance quand une observation arrive. Le résultat dépend autant de la fréquence de départ (l'<b>a priori</b>) que de la force de l'indice.</p>
+<div class="fx">P(A | B) = P(B | A) · P(A) / P(B)</div>
+<p>Dans le filtre anti-spam, même un mot très typique des spams ne suffit pas si les spams sont rares : compte les cases.</p>
+<h3>La loi normale</h3><p>La fameuse courbe en cloche, définie par sa moyenne μ et son écart-type σ. Environ 68 % des valeurs tombent entre μ − σ et μ + σ. Plus on tire d'échantillons, plus l'histogramme épouse la courbe.</p>
+<div class="ia"><b>Dans l'IA.</b> Un modèle de langage produit, à chaque étape, une distribution de probabilité sur le prochain mot. Les poids d'un réseau sont initialisés en les tirant dans une loi normale.</div>`,
+ ch:[['pb1',20,'Avec P(spam) ≤ 20 %, obtiens P(spam | gratuit) > 90 %'],['pb2',15,'Tire au moins 1 000 échantillons']],
+ q:[['Quelle formule est le théorème de Bayes ?',['P(A|B) = P(B|A) · P(A) / P(B)','P(A|B) = P(A) + P(B)','P(A|B) = P(A) · P(B)','P(A|B) = 1 − P(B|A)'],0,'Il « renverse » une probabilité conditionnelle en tenant compte de l\'a priori P(A).'],
+    ['Dans une loi normale, quelle part des valeurs tombe dans μ ± σ ?',['Environ 50 %','Environ 68 %','Environ 95 %','100 %'],1,'Environ 68 %, et environ 95 % dans μ ± 2σ.'],
+    ['Que produit un modèle de langage à chaque étape ?',['Un seul mot certain','Une distribution de probabilité sur le prochain mot','Une image','Une matrice de pixels'],1,'On tire ensuite un mot dans cette distribution, ou on prend le plus probable.']]},
+{id:'activations',s:'σ',t:'Fonctions d\'activation',w:'act',d:'La touche non linéaire',
+ l:`<p>Un neurone fait d'abord une somme pondérée z = w·x + b, puis la passe dans une fonction d'activation f. Sans elle, empiler des couches ne servirait à rien : une composition de fonctions linéaires reste linéaire.</p>
+<div class="fx">σ(z) = 1 / (1 + e<sup>−z</sup>) &nbsp;&nbsp; ReLU(z) = max(0, z)</div>
+<p>La <b>sigmoïde</b> écrase tout entre 0 et 1, pratique pour une probabilité. <b>tanh</b> fait pareil entre −1 et 1. <b>ReLU</b> laisse passer le positif et coupe le négatif. <b>GELU</b> est une version adoucie de ReLU utilisée dans les Transformers.</p>
+<h3>Le problème du gradient évanescent</h3><p>Regarde la courbe orange : loin de 0, la dérivée de la sigmoïde est presque nulle. Comme la rétropropagation multiplie ces dérivées couche après couche, le signal s'éteint. C'est pour ça que ReLU a permis les réseaux profonds.</p>
+<div class="ia"><b>Dans l'IA.</b> Les grands modèles de langage utilisent GELU ou SwiGLU dans leurs couches. La sigmoïde reste utilisée en sortie quand il faut une probabilité « oui / non ».</div>`,
+ ch:[['ac1',15,'Sature la sigmoïde : gradient < 0,01'],['ac2',15,'ReLU : trouve une zone où le neurone est « mort »']],
+ q:[['Entre quelles valeurs la sigmoïde est-elle comprise ?',['−1 et 1','0 et 1','0 et +∞','−∞ et +∞'],1,'σ(z) tend vers 0 quand z → −∞ et vers 1 quand z → +∞.'],
+    ['Combien vaut ReLU(−3) ?',['−3','3','0','1'],2,'max(0, −3) = 0.'],
+    ['Sans activation non linéaire, un réseau de 50 couches équivaut à…',['une seule couche linéaire','un réseau infini','une sigmoïde','rien du tout'],0,'Le produit de matrices est encore une matrice : W₅₀…W₂W₁ = une seule W.']]},
+{id:'neurone',s:'w',t:'Le neurone',w:'neu',d:'Classer avec une droite',
+ l:`<p>Assemblons tout : un neurone artificiel prend un vecteur x, calcule un produit scalaire avec ses poids, ajoute un biais, puis applique une sigmoïde. Il obtient la probabilité que x appartienne à la classe 1.</p>
+<div class="fx">p = σ(w₁x₁ + w₂x₂ + b)</div>
+<p>La <b>frontière de décision</b> est l'endroit où p = 0,5, c'est-à-dire w₁x₁ + w₂x₂ + b = 0 : une droite.</p>
+<h3>Mesurer l'erreur : l'entropie croisée</h3><div class="fx">L = − [ y·ln p + (1 − y)·ln(1 − p) ]</div>
+<p>Elle punit sévèrement les erreurs commises avec assurance. Son gradient est d'une simplicité remarquable : ∂L/∂w = (p − y)·x. Le bouton « Entraîner » applique exactement cette formule.</p>
+<div class="ia"><b>Dans l'IA.</b> Ce modèle s'appelle la régression logistique. C'est aussi le perceptron de 1958, ancêtre de tous les réseaux. Sa limite : une seule droite ne peut pas séparer des données en XOR.</div>`,
+ ch:[['ne1',25,'Atteins 100 % de précision à la main, avant d\'entraîner'],['ne2',15,'Fais descendre la perte sous 0,12']],
+ q:[['Quelle forme a la frontière de décision d\'un neurone seul ?',['Un cercle','Une droite (un hyperplan)','Une spirale','N\'importe quelle courbe'],1,'w₁x₁ + w₂x₂ + b = 0 est l\'équation d\'une droite.'],
+    ['Le modèle prédit p = 0,9 et la vraie classe est 1. Quelle est la perte ?',['≈ 0,105','0,9','≈ 2,3','0,01'],0,'−ln(0,9) ≈ 0,105. Avec p = 0,1, on aurait ≈ 2,3.'],
+    ['Un neurone seul peut-il résoudre le problème XOR ?',['Oui, toujours','Non, il faut au moins une couche cachée','Oui, avec une sigmoïde','Oui, avec un grand biais'],1,'Les points XOR ne sont pas séparables par une seule droite.']]},
+{id:'softmax',s:'Σ',t:'Softmax',w:'sm',d:'Des scores aux probabilités',
+ l:`<p>Pour choisir entre plusieurs classes, le réseau sort un score brut par classe, appelé <b>logit</b>. La fonction softmax les transforme en probabilités positives qui somment à 1.</p>
+<div class="fx">p<sub>i</sub> = e<sup>z<sub>i</sub>/T</sup> / Σ<sub>j</sub> e<sup>z<sub>j</sub>/T</sup></div>
+<p>L'exponentielle amplifie les écarts : le plus grand logit rafle la mise. Ajouter la même constante à tous les logits ne change rien.</p>
+<h3>La température T</h3><p>T petite : la distribution devient pointue, le modèle est sûr de lui. T grande : tout s'aplatit vers l'uniforme. C'est le réglage « température » des chatbots : plus elle est haute, plus les réponses sont variées.</p>
+<h3>Perte d'entropie croisée</h3><div class="fx">L = − ln p<sub>vraie classe</sub></div>
+<div class="ia"><b>Dans l'IA.</b> Un modèle de langage est un softmax géant sur environ 100 000 mots possibles, entraîné en minimisant −ln p du mot qui suit vraiment dans le texte.</div>`,
+ ch:[['sm1',15,'Rends le modèle sûr de la bonne réponse (perte < 0,05)'],['sm2',15,'Aplatis tout : aucune classe au-dessus de 30 %'],['sm3',15,'Provoque une grosse erreur confiante (perte > 3)']],
+ q:[['Combien vaut la somme des sorties d\'un softmax ?',['0','1','Le nombre de classes','Ça dépend'],1,'C\'est une distribution de probabilité.'],
+    ['On ajoute 10 à tous les logits. Les probabilités…',['ne changent pas','sont multipliées par 10','deviennent uniformes','deviennent toutes 1'],0,'e^(z+10) = e^10 · e^z : le facteur commun s\'annule au numérateur et au dénominateur.'],
+    ['Que fait une température élevée ?',['Rend la distribution plus uniforme','Rend le modèle plus sûr','Supprime des classes','Ne change rien'],0,'Diviser les logits par un grand T réduit leurs écarts.']]},
+{id:'reseau',s:'⊕',t:'Réseau et rétropropagation',w:'mlp',d:'Empiler des neurones',
+ l:`<p>Avec une <b>couche cachée</b>, chaque neurone trace sa propre droite, et la sortie les combine : le réseau peut dessiner des frontières courbes. Le réseau ci-contre a 2 entrées, H neurones cachés (tanh) et une sortie (sigmoïde).</p>
+<div class="fx">h = tanh(W₁x + b₁) &nbsp;&nbsp; p = σ(w₂ · h + b₂)</div>
+<h3>La rétropropagation</h3><p>On calcule l'erreur en sortie, puis on la renvoie vers l'arrière grâce à la règle de la chaîne. Chaque poids reçoit sa part de responsabilité, puis on fait un pas de descente de gradient.</p>
+<div class="fx">δ = p − y &nbsp;&nbsp; ∂L/∂w₂ = δ · h &nbsp;&nbsp; ∂L/∂W₁ = δ · w₂ · (1 − h²) · x</div>
+<p>Un passage complet sur toutes les données s'appelle une <b>époque</b>. Regarde la courbe de perte en haut à droite pendant l'entraînement.</p>
+<div class="ia"><b>Dans l'IA.</b> PyTorch et JAX font ce calcul automatiquement (différentiation automatique). Un grand modèle a des centaines de couches, mais le principe est exactement celui-ci.</div>`,
+ ch:[['ml1',20,'Résous XOR (précision ≥ 99 %)'],['ml2',30,'Démêle la spirale (précision ≥ 90 %)'],['ml3',25,'Cercle avec 3 neurones cachés au plus (≥ 97 %)']],
+ q:[['Que fait la rétropropagation ?',['Elle mélange les données','Elle applique la règle de la chaîne de la sortie vers l\'entrée pour obtenir le gradient','Elle ajoute des couches','Elle choisit le taux d\'apprentissage'],1,'Elle calcule ∂L/∂w pour chaque poids, en une seule passe arrière.'],
+    ['Qu\'est-ce qu\'une époque ?',['Un pas de gradient','Un passage complet sur toutes les données d\'entraînement','Un neurone','Une couche'],1,'Ici, chaque pas utilise toutes les données, donc une époque = un pas.'],
+    ['Que risque-t-on avec beaucoup trop de neurones et peu de données ?',['Le surapprentissage : le modèle apprend le bruit par cœur','Rien de mal','Le modèle devient linéaire','La perte ne peut plus baisser'],0,'Il colle aux exemples vus mais généralise mal aux nouveaux.']]},
+{id:'attention',s:'QK',t:'Attention',w:'att',d:'Le cœur des Transformers',
+ l:`<p>Dernière étape : comment un mot « regarde » les autres mots de la phrase. Chaque mot produit trois vecteurs grâce à trois matrices : une <b>requête</b> q (ce que je cherche), une <b>clé</b> k (ce que je contiens) et une <b>valeur</b> v (ce que je transmets).</p>
+<h3>Trois idées déjà vues</h3><p>Le score entre deux mots est un <b>produit scalaire</b> q · k. On divise par √d pour garder des scores raisonnables. Un <b>softmax</b> transforme les scores en poids qui somment à 1. La sortie est la moyenne des valeurs v pondérée par ces poids.</p>
+<div class="fx">Attention(Q, K, V) = softmax( Q Kᵀ / √d ) · V</div>
+<p>Augmente d dans le graphique : les scores rétrécissent et l'attention se répartit davantage.</p>
+<div class="ia"><b>Dans l'IA.</b> C'est l'opération introduite en 2017 par l'article « Attention Is All You Need ». ChatGPT, Claude et Gemini empilent des dizaines de couches d'attention, avec plusieurs « têtes » en parallèle. Tu connais maintenant toutes les briques mathématiques qui les composent.</div>`,
+ ch:[['at1',20,'Concentre l\'attention : un mot reçoit plus de 90 %'],['at2',20,'Répartis l\'attention : aucun mot au-dessus de 25 %']],
+ q:[['Que contient chaque case de la matrice Q Kᵀ ?',['Le produit scalaire d\'une requête et d\'une clé','Une probabilité','Un mot','Une dérivée'],0,'Case (i, j) = qᵢ · kⱼ : à quel point le mot i s\'intéresse au mot j.'],
+    ['Pourquoi divise-t-on par √d ?',['Pour aller plus vite','Pour éviter des scores trop grands qui saturent le softmax','Pour avoir des nombres entiers','Pour inverser la matrice'],1,'En grande dimension, les produits scalaires grandissent ; sans ce facteur, le softmax deviendrait trop pointu et ses gradients minuscules.'],
+    ['Les poids d\'attention d\'un mot vers tous les autres…',['somment à 1','sont tous égaux','sont négatifs','valent 0 ou 1'],0,'Ils sortent d\'un softmax.']]}];
+FD0.forEach(m=>m.k='f');FD.unshift(...FD0);IA.push(LLM);Object.assign(PR,{algebre:['nombres'],repere:['nombres'],fonctions:['algebre'],puissances:['nombres'],hasard:['nombres'],llm:['attention','reseau','softmax','gradient']});
+IA.forEach(m=>m.k='ia');const M=[...FD,...IA];M.forEach(m=>{m.e=EC[m.id];m.pr=PR[m.id]||[];if(!m.r)m.r=RC[m.id];if(!m.n)m.n=SN[m.id]||m.t});
+
+const CH={};M.forEach((m,i)=>m.ch.forEach(c=>CH[c[0]]=[i,c[1],c[2]]));
+const LV=['Débutant','Curieux','Apprenti','Calculateur','Géomètre','Vectoriste','Optimiseur','Probabiliste','Neuronaute','Architecte','Maître de l\'attention'];
+
+/* ---------- game layer ---------- */
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+const XPL=160,lvOf=x=>Math.min(LV.length-1,Math.floor(x/XPL));
+const BM={
+ mas:['......YY......','......XX......','..XXXXXXXXXX..','.XXXXXXXXXXXX.','.XDDDDDDDDDDX.','.XDWWDDDDWWDX.','.XDWWDDDDWWDX.','.XDDDDDDDDDDX.','.XXXXXXXXXXXX.','..XXXXXXXXXX..','...XX....XX...','...XX....XX...'],
+ mon:['..XXXXXXXX..','.XXXXXXXXXX.','XXXXXXXXXXXX','XXWWXXXXWWXX','XXWDXXXXWDXX','XXXXXXXXXXXX','XXXDDDDDDXXX','XXXXXXXXXXXX','XXX.XXXX.XXX','XX..XXXX..XX'],
+ star:['....X....','....X....','...XXX...','XXXXXXXXX','.XXXXXXX.','..XXXXX..','..XXXXX..','.XXX.XXX.','.XX...XX.'],
+ lock:['..XXXX..','.XX..XX.','.X....X.','XXXXXXXX','XXXXXXXX','XXX..XXX','XXX..XXX','XXXXXXXX'],
+ coin:['..XXXX..','.XWWXXX.','XXWXXXXD','XXXXXXXD','XXXXXXXD','XXXXXXXD','.XXXXDD.','..XXDD..'],
+ medal:['...XXXX...','..XXXXXX..','.XXWWXXXX.','.XWWXXXXX.','.XXXXXXXD.','.XXXXXXDD.','..XXXXDD..','...XXDD...'],
+ spk:['...X......','..XX..X...','XXXX...X..','XXXX..X.X.','XXXX..X.X.','XXXX...X..','..XX..X...','...X......'],
+ mut:['...X......','..XX......','XXXX.X..X.','XXXX..XX..','XXXX..XX..','XXXX.X..X.','..XX......','...X......'],
+ book:['.XXXX.','XX..XX','....XX','...XX.','..XX..','..XX..','......','..XX..'],
+ back:['..X','.XX','XXX','.XX','..X'],
+ play:['X..','XX.','XXX','XX.','X..']};
+const pxr=(rows,map,s=4,ox=0,oy=0)=>rows.map((r,y)=>[...r].map((c,x)=>map[c]?`<rect x="${ox+x*s}" y="${oy+y*s}" width="${s}" height="${s}" fill="${map[c]}"/>`:'').join('')).join('');
+const pix=(rows,map,s=4)=>`<svg viewBox="0 0 ${rows[0].length*s} ${rows.length*s}" width="${rows[0].length*s}" height="${rows.length*s}" shape-rendering="crispEdges" aria-hidden="true">${pxr(rows,map,s)}</svg>`;
+const MP={X:'var(--t)',D:'#06242a',W:'#ffffff',Y:'var(--y)'},MC=['var(--t)','var(--y)','var(--r)','#6cb4ff'];
+const star=(c,s=3)=>pix(BM.star,{X:c=='y'?'var(--y)':'#1f5560'},s);
+const mascot=s=>pix(BM.mas,MP,s),monster=(c,s)=>pix(BM.mon,{X:c,D:'#06242a',W:'#fff'},s);
+const medal=(on,s)=>pix(BM.medal,on?{X:'var(--y)',W:'#fff4b8',D:'var(--yD)'}:{X:'#1c4a52',W:'#2a6670',D:'#12353b'},s);
+const bi=(n,s,c='#e9f5f3')=>pix(BM[n],{X:c,D:'#0a2227'},s);
+const coin=s=>pix(BM.coin,{X:'var(--y)',W:'#fff4b8',D:'var(--yD)'},s);
+const stars=m=>{const c=m.ch.filter(x=>S.ch[x[0]]).length;return(S.done[m.id]?1:0)+(c>=Math.ceil(m.ch.length/2)?1:0)+(c==m.ch.length?1:0)};
+
+/* sound */
+let AC=null;
+function au(){try{if(!AC){const A=window.AudioContext||window.webkitAudioContext;if(A)AC=new A()}if(AC&&AC.state=='suspended')AC.resume()}catch(e){}}
+addEventListener('pointerdown',au,{passive:true});addEventListener('keydown',au);
+const SF={tick:[[660],.04,'square'],coin:[[988,1319],.09,'square'],ok:[[523,659,784],.08,'square'],bad:[[196,147],.14,'sawtooth'],star:[[784,988,1175],.09,'square'],level:[[523,659,784,1047,1319],.1,'square'],boom:[[300,220,160,90],.09,'sawtooth']};
+function sfx(n){if(!S.snd||!AC||AC.state!='running')return;try{const[fs,d,w]=SF[n];let t=AC.currentTime;fs.forEach(f=>{const o=AC.createOscillator(),g=AC.createGain();o.type=w;o.frequency.value=f;g.gain.setValueAtTime(.04,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d);t+=d*.9})}catch(e){}}
+const sndUI=()=>{const b=$('#snd');b.innerHTML=bi(S.snd?'spk':'mut',3);b.setAttribute('aria-label',S.snd?'Couper le son':'Activer le son');b.setAttribute('aria-pressed',!!S.snd)};
+$('#snd').onclick=()=>{S.snd=S.snd?0:1;save();sndUI();sfx('coin')};
+document.addEventListener('pointerdown',e=>{if(e.target.closest('.btn,.chip,.opt,.ib'))sfx('tick')});
+
+/* particles and floating text */
+const FXC=$('#fxc'),fg=FXC.getContext('2d');let PS=[],fxOn=false;
+const fxSize=()=>{const d=devicePixelRatio||1;FXC.width=innerWidth*d;FXC.height=innerHeight*d;fg.setTransform(d,0,0,d,0,0)};
+addEventListener('resize',fxSize);fxSize();
+function burst(x,y,n=24,cols=['#ffd84a','#5cd6c9','#ff7a45','#ffffff']){if(RM.matches)return;
+  for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=2+Math.random()*5;PS.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-3,s:4+Math.floor(Math.random()*3)*2,c:cols[i%cols.length],l:40+Math.random()*30})}
+  if(!fxOn){fxOn=true;requestAnimationFrame(fxLoop)}}
+function fxLoop(){fg.clearRect(0,0,innerWidth,innerHeight);PS=PS.filter(p=>p.l>0);
+  PS.forEach(p=>{p.l--;p.vy+=.25;p.x+=p.vx;p.y+=p.vy;fg.globalAlpha=Math.min(1,p.l/20);fg.fillStyle=p.c;fg.fillRect(Math.round(p.x),Math.round(p.y),p.s,p.s)});
+  fg.globalAlpha=1;if(PS.length)requestAnimationFrame(fxLoop);else{fxOn=false;fg.clearRect(0,0,innerWidth,innerHeight)}}
+function floatTxt(t,x,y){const e=document.createElement('div');e.className='fl';e.textContent=t;e.style.left=Math.max(8,x-50)+'px';e.style.top=y+'px';document.body.append(e);setTimeout(()=>e.remove(),1000)}
+
+/* toasts and overlays */
+let TQ=[],tb=false;
+function toast(h){TQ.push(h);if(TQ.length>3)TQ.shift();if(!tb)nextT()}
+function nextT(){const h=TQ.shift(),t=$('#toast');if(!h){tb=false;t.classList.remove('on');return}tb=true;t.innerHTML=`${star('y',3)}<span>${h}</span>`;t.classList.add('on');setTimeout(()=>{t.classList.remove('on');setTimeout(nextT,300)},2500)}
+const OQ=[];let curOv=null,ovT=0,lastF=null;
+function ov(html,o={}){OQ.push({html,o});if(!curOv){lastF=document.activeElement;nextOv()}}
+function nextOv(){const it=OQ.shift(),el=$('#ov');clearTimeout(ovT);
+  if(!it){el.classList.remove('on');el.innerHTML='';curOv=null;try{lastF&&lastF.focus&&lastF.focus()}catch(e){}return}
+  curOv=it;el.innerHTML=`<div class="ovp" role="dialog" aria-modal="true" tabindex="-1">${it.html}</div>`;el.classList.add('on');
+  const p=el.firstChild;(p.querySelector('[data-f]')||p).focus();if(it.o.wire)it.o.wire(p);if(it.o.auto)ovT=setTimeout(closeOv,it.o.auto)}
+const closeOv=()=>nextOv();
+$('#ov').addEventListener('click',e=>{if(e.target.id=='ov'||e.target.closest('[data-x]'))closeOv()});
+addEventListener('keydown',e=>{if(e.key=='Escape'&&curOv)closeOv()});
+
+/* xp, levels, badges */
+function gain(n){const a=lvOf(S.xp);S.xp+=n;const b=lvOf(S.xp);
+  if(b>a){sfx('level');ov(`<h2>Niveau ${b+1} !</h2><div class="lvbig">${b+1}</div><p class="rank">Nouveau titre : <b>${LV[b]}</b></p>`,{auto:2800});burst(innerWidth/2,innerHeight/2.6,70)}}
+const BG=[
+ ['b1','Premier pas','Termine un niveau',()=>M.some(m=>S.done[m.id])],
+ ['b2','Chasseur de quêtes','Accomplis 10 quêtes',()=>Object.keys(S.ch).length>=10],
+ ['b3','Étoile filante','Décroche 3 étoiles sur un niveau',()=>M.some(m=>stars(m)==3)],
+ ['b4','Monde 1 terminé','Bats tous les boss des fondations',()=>FD.every(m=>S.done[m.id])],
+ ['b5','Collectionneur','Récolte 30 étoiles',()=>M.reduce((a,m)=>a+stars(m),0)>=30],
+ ['b6','Monde 2 terminé','Bats tous les boss du parcours IA',()=>IA.every(m=>S.done[m.id])],
+ ['b7','Niveau 5','Atteins le niveau 5',()=>lvOf(S.xp)>=4],
+ ['b8','Maître de l\'IA','Bats le boss final',()=>!!S.done.llm]];
+function chkB(){if(!S.bd){S.bd={};BG.forEach(b=>{if(b[3]())S.bd[b[0]]=1});save();return}
+  BG.forEach(b=>{if(!S.bd[b[0]]&&b[3]()){S.bd[b[0]]=1;save();toast(`<b>Succès débloqué</b><br>${b[1]}`);sfx('star')}})}
+const rec=()=>M.find(m=>!S.done[m.id]&&m.pr.every(p=>S.done[p]))||M.find(m=>!S.done[m.id])||M[0];
+function hud(){const l=lvOf(S.xp),mx=l==LV.length-1,into=S.xp-l*XPL;
+  $('#lvn').textContent=l+1;$('#lvl').textContent=`${LV[l]} · ${mx?S.xp+' XP':into+' / '+XPL+' XP'}`;$('#bar i').style.width=(mx?100:into/XPL*100)+'%';
+  const n=M.filter(m=>S.done[m.id]).length,st=M.reduce((a,m)=>a+stars(m),0),qn=Object.keys(S.ch).length,w1=FD.filter(m=>S.done[m.id]).length,w2=IA.filter(m=>S.done[m.id]).length;
+  $('#stats').innerHTML=`<div class="stat">${star('y',2)}<b>${st}</b> / ${M.length*3} étoiles</div><div class="stat"><b>${qn}</b> / ${Object.keys(CH).length} quêtes</div><div class="stat"><b>${n}</b> / ${M.length} niveaux</div><div class="stat">${coin(2)}<b>${S.xp}</b> XP</div>`;
+  $('#w1p').textContent=`${w1} / ${FD.length}`;$('#w2p').textContent=`${w2} / ${IA.length}`;
+  $('#go').innerHTML=`${bi('play',3,'#06242a')}<span>${n||qn?'Reprendre l\'aventure':'Commencer l\'aventure'}</span>`;
+  const ea=BG.filter(b=>S.bd&&S.bd[b[0]]).length;$('#bgp').textContent=`${ea} / ${BG.length}`;
+  $('#bdg').innerHTML=BG.map(b=>{const on=S.bd&&S.bd[b[0]];return`<div class="bdg${on?'':' off'}">${medal(on,4)}<span><b>${on?b[1]:'???'}</b><small>${b[2]}</small></span></div>`}).join('');
+  drawMap();chkB()}
+
+/* world map */
+function drawMap(){const nx=rec();
+  const stt=m=>S.done[m.id]?'done':m==nx?'cur':m.pr.some(p=>!S.done[p])?'lock':'open';
+  [['#mapF','f'],['#mapA','ia']].forEach(([sel,k])=>{
+    const host=$(sel),L=M.filter(m=>m.k==k),Wd=host.clientWidth;if(!Wd)return;
+    const cols=Math.min(L.length,Wd<560?3:Wd<860?4:5),rows=Math.ceil(L.length/cols),cw=Wd/cols,rh=172,H=rows*rh;
+    const pos=L.map((m,i)=>{const r=Math.floor(i/cols),c=r%2?cols-1-i%cols:i%cols;return[cw*(c+.5),r*rh+84]});
+    let seg='';
+    pos.forEach((p,i)=>{if(!i)return;const q=pos[i-1],e=q[0]>Wd/2?cw*.55:-cw*.55,lit=S.done[L[i-1].id],
+      d=q[1]==p[1]?`M${q[0]},${q[1]} L${p[0]},${p[1]}`:`M${q[0]},${q[1]} C${q[0]+e},${q[1]} ${p[0]+e},${p[1]} ${p[0]},${p[1]}`;
+      seg+=`<path d="${d}" fill="none" stroke="${lit?'#ffd84a':'#2c7480'}" stroke-width="${lit?8:5}" ${lit?'':'stroke-dasharray="3 10"'} stroke-linecap="round"/>`});
+    const nodes=L.map((m,i)=>{const[x,y]=pos[i],s=stt(m),boss=m.id=='llm',w=boss?84:64,t=y-w/2,v=stars(m),sy=y+w/2+8,
+      fill={done:'#ffd84a',cur:'#5cd6c9',open:'#5cd6c9',lock:'#1c4a52'}[s],sh={done:'#b8941a',cur:'#2a8f86',open:'#2a8f86',lock:'#12353b'}[s],
+      icon=boss?pxr(BM.mon,{X:'#ff7a45',D:'#06242a',W:'#fff'},5,x-30,y-25):`<text x="${x}" y="${y+9}" text-anchor="middle" font-size="${m.s.length>2?18:m.s.length>1?22:26}" font-weight="700" fill="${s=='lock'?'#6f9ea4':'#06242a'}" font-family="Space Grotesk,sans-serif">${m.s}</text>`;
+      return`<a role="listitem" class="nd ${s}" href="#${m.id}" aria-label="${m.t} : ${v} étoile${v>1?'s':''} sur 3${s=='lock'?', prérequis conseillés non terminés':''}">
+${s=='cur'?`<rect class="ring" x="${x-w/2-8}" y="${t-8}" width="${w+16}" height="${w+16}" rx="12" fill="none" stroke="#ffd84a" stroke-width="3"/>`:''}
+<g class="nb"><rect x="${x-w/2}" y="${t+7}" width="${w}" height="${w}" rx="8" fill="#041013"/>
+<rect x="${x-w/2}" y="${t}" width="${w}" height="${w}" rx="8" fill="${fill}" stroke="#041013" stroke-width="4"/>
+<rect x="${x-w/2+4}" y="${t+w-14}" width="${w-8}" height="10" fill="${sh}"/><rect x="${x-w/2+4}" y="${t+4}" width="${w-8}" height="4" fill="#fff" opacity=".3"/>
+${icon}${s=='lock'?`<g transform="translate(${x+w/2-18},${t-8})"><rect width="22" height="22" rx="4" fill="#041013"/>${pxr(BM.lock,{X:'#9ec3c3'},2,3,3)}</g>`:''}</g>
+${[0,1,2].map(j=>pxr(BM.star,{X:j<v?'#ffd84a':'#1f5560'},2,x-31+j*22,sy)).join('')}
+<text x="${x}" y="${sy+34}" text-anchor="middle" font-size="13" font-weight="600" fill="#e9f5f3" font-family="Inter,sans-serif">${boss?'Boss final':m.n}</text>
+${s=='cur'?`<g transform="translate(${x-21},${t-48})"><g class="hop">${pxr(BM.mas,MP,3)}</g></g>`:''}</a>`}).join('');
+    host.innerHTML=`<svg viewBox="0 0 ${Wd} ${H}" height="${H}" role="list">${seg}${nodes}</svg>`})}
+const mapRO=new ResizeObserver(drawMap);mapRO.observe($('#mapF'));mapRO.observe($('#mapA'));
+
+/* lexicon */
+function lex(){live.forEach(f=>f());live=[];
+  $('#vin').innerHTML=`<div class="crumb"><a class="btn ghost" href="#carte">${bi('back',3)} Carte</a><span class="lvtag">${LX.length} notions · ${LS.length} symboles</span></div><h2 class="lead">Lexique</h2><input id="lq" type="search" placeholder="Chercher une notion…" autocomplete="off" aria-label="Chercher une notion"><h3 class="lxh">Lire les symboles</h3><div id="ls" class="sym"></div><h3 class="lxh">Les notions</h3><div id="ll" class="lx"></div>`;
+  const nm=t=>t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+  const dr=()=>{const q=nm($('#lq').value.trim());
+    $('#ls').innerHTML=LS.filter(x=>!q||nm(x.join(' ')).includes(q)).map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span><small>${x[2]}</small></div>`).join('')||'<p>Aucun symbole trouvé.</p>';
+    $('#ll').innerHTML=LX.filter(x=>!q||nm(x[0]+' '+x[1]).includes(q)).map(x=>{const m=M.find(y=>y.id==x[2]);return`<div><b>${x[0]}</b><p>${x[1]}</p><a href="#${m.id}">${m.t} →</a></div>`}).join('')||'<p>Aucune notion trouvée.</p>'};
+  $('#lq').oninput=dr;dr()}
+
+/* quests */
+const setStars=m=>{const e=$('#stv');if(e){const v=stars(m);e.innerHTML=[0,1,2].map(i=>star(i<v?'y':'dim',4)).join('')}};
+function award(k){if(S.ch[k]||!CH[k])return;const m=M[CH[k][0]],sb=stars(m);S.ch[k]=1;gain(CH[k][1]);save();
+  const el=document.querySelector(`[data-ch="${k}"]`);if(el){el.classList.add('d');const ii=el.querySelector('i');if(ii)ii.textContent='✓'}
+  const cv=document.querySelector('#wb .cv'),r=(cv||$('#vin')).getBoundingClientRect();
+  burst(r.left+r.width/2,Math.max(90,Math.min(innerHeight-90,r.top+r.height/2)),36);sfx('coin');
+  toast(`<b>Quête accomplie</b><br>${CH[k][2]} · +${CH[k][1]} XP`);
+  const sa=stars(m);if(sa>sb){toast(`<b>Étoile gagnée !</b><br>${m.t} : ${sa} sur 3`)}
+  setStars(m);hud()}
+
+/* module screen */
+function hpUI(m){const left=m.q.filter((_,x)=>!S.q[m.id+x]).length;
+  $('#hp').innerHTML=m.q.map((_,x)=>`<i class="${S.q[m.id+x]?'off':''}"></i>`).join('');
+  $('#hpt').textContent=left?`${left} point${left>1?'s':''} de vie restant${left>1?'s':''}`:'Boss vaincu !';return left}
+function winOv(m){const v=stars(m),nx=M[M.indexOf(m)+1];sfx('level');
+  ov(`<h2>Niveau terminé !</h2><p class="kicker">${m.t}</p><div class="bs">${[0,1,2].map(i=>`<span style="animation-delay:${.3+i*.3}s">${star(i<v?'y':'dim',9)}</span>`).join('')}</div><p>${v<3?'Accomplis toutes les quêtes du graphique pour décrocher les trois étoiles.':'Score parfait : trois étoiles !'}</p><div class="loot">+30 XP de bonus</div><div class="ovb">${nx?`<a class="btn" data-f data-x href="#${nx.id}">Niveau suivant</a>`:''}<a class="btn ghost" data-x href="#carte">Carte</a><button class="btn ghost" data-x type="button">Rester ici</button></div>`);
+  burst(innerWidth/2,innerHeight/3,70)}
+function show(i){live.forEach(f=>f());live=[];
+  const m=M[i],TL=M.filter(x=>x.k==m.k),ti=TL.indexOf(m),pre=m.pr.map(id=>M.find(x=>x.id==id)),used=M.filter(x=>x.pr.includes(m.id)),miss=pre.filter(p=>!S.done[p.id]),
+    wd=m.k=='f'?1:2,boss=m.id=='llm',mc=boss?'var(--r)':MC[i%4],tag=`Monde ${wd} · Niveau ${ti+1}`,nx=M[i+1];
+  $('#vin').innerHTML=`<div class="crumb"><a class="btn ghost" href="#carte">${bi('back',3)} Carte</a><span class="lvtag">${tag}</span><span class="stv" id="stv" aria-label="Étoiles du niveau"></span></div>
+<h2 class="lead">${m.t}</h2>
+<div class="brief"><div class="av">${mascot(5)}</div><div class="bub"><h3>En clair</h3><p>${m.e}</p></div></div>
+<div class="pre"><h3>Prérequis</h3>${pre.length?`<p>${miss.length?`Conseillé : termine d'abord ${miss.map(p=>'« '+p.t+' »').join(', ')}. En attendant, voici l'essentiel à savoir :`:'Tous tes prérequis sont validés. Petit rappel :'}</p><div class="prs">${pre.map(p=>`<a href="#${p.id}" class="prq${S.done[p.id]?' d':''}"><i>${S.done[p.id]?'✓':p.s}</i><span><b>${p.t}</b><br>${p.r}</span></a>`).join('')}</div>`:'<p style="margin:0">Aucun : ce niveau part de zéro.</p>'}</div>
+<div class="grid2"><div class="txt">${m.l}${used.length?`<p class="kicker" style="margin-top:1em">Réutilisé ensuite dans : ${used.map(u=>`<a href="#${u.id}">${u.t}</a>`).join(', ')}</p>`:''}</div>
+<div class="lab"><div id="wb"></div><div class="qs"><h3>Quêtes</h3>${m.ch.map(c=>`<div data-ch="${c[0]}" class="qrow${S.ch[c[0]]?' d':''}"><i>${S.ch[c[0]]?'✓':''}</i><span>${c[2]}</span><small>+${c[1]} XP</small></div>`).join('')}</div></div></div>
+<div class="box"><h2>${boss?'Boss final':'Boss du niveau'}</h2><p class="sub">Chaque bonne réponse lui retire un point de vie. Bats-le pour terminer le niveau.</p>
+<div class="boss"><div class="mon" id="mon">${monster(mc,6)}</div><div class="bi"><b>${boss?'Le Grand Modèle':'Gardien : '+m.t}</b><div class="hp" id="hp"></div><small id="hpt"></small></div></div>
+${m.q.map((q,j)=>`<div class="q" data-j="${j}"><p>${q[0]}</p><div class="opts">${q[1].map((o,k)=>`<button class="opt${S.q[m.id+j]&&k==q[2]?' ok':''}" data-k="${k}" type="button">${o}</button>`).join('')}</div><div class="ex">${S.q[m.id+j]?q[3]:''}</div></div>`).join('')}</div>
+<div class="nav2">${i>0?`<a class="btn ghost" href="#${M[i-1].id}">← ${M[i-1].t}</a>`:'<span></span>'}${nx?`<a class="btn" href="#${nx.id}">${nx.t} →</a>`:`<a class="btn" href="#carte">Retour à la carte</a>`}</div>
+<div class="intro" aria-hidden="true"><b>${tag}</b><span>${m.t}</span></div>`;
+  W[m.w]($('#wb'));setStars(m);hpUI(m);if(S.done[m.id])$('#mon').classList.add('gone');
+  $('#vin').querySelectorAll('.q').forEach(qe=>qe.onclick=e=>{const b=e.target.closest('.opt');if(!b)return;
+    const j=+qe.dataset.j,q=m.q[j],k=+b.dataset.k,key=m.id+j;if(S.q[key])return;
+    if(k==q[2]){b.classList.add('ok');S.q[key]=1;const g=S.tried[key]?5:10;qe.querySelector('.ex').textContent=q[3];
+      const r=b.getBoundingClientRect();floatTxt(`+${g} XP`,r.left+r.width/2,r.top);burst(r.left+r.width/2,r.top+r.height/2,22);sfx('ok');gain(g);
+      const mo=$('#mon'),left=hpUI(m);mo.classList.remove('hit');void mo.offsetWidth;mo.classList.add('hit');setTimeout(()=>mo.classList.remove('hit'),480);
+      if(!left&&!S.done[m.id]){S.done[m.id]=1;gain(30);const mr=mo.getBoundingClientRect();
+        setTimeout(()=>{mo.classList.add('dead','gone');sfx('boom');burst(mr.left+mr.width/2,mr.top+mr.height/2,60,[mc=='var(--r)'?'#ff7a45':'#5cd6c9','#ffd84a','#ffffff'])},400);
+        setTimeout(()=>winOv(m),1300)}
+      save();setStars(m);hud()}
+    else{b.classList.remove('no');void b.offsetWidth;b.classList.add('no');S.tried[key]=1;save();qe.querySelector('.ex').textContent='Pas tout à fait, le boss résiste. Réessaie !';
+      qe.classList.remove('shk');void qe.offsetWidth;qe.classList.add('shk');sfx('bad')}})}
+
+function route(){const h=location.hash.slice(1),i=M.findIndex(m=>m.id==h);live.forEach(f=>f());live=[];
+  if(h=='lexique'){$('#home').classList.add('off');$('#view').classList.add('on');lex();scrollTo(0,0);return}
+  if(i<0){$('#view').classList.remove('on');$('#home').classList.remove('off');scrollTo(0,0);return}
+  $('#home').classList.add('off');$('#view').classList.add('on');show(i);scrollTo(0,0)}
+addEventListener('hashchange',route);
+$('#go').onclick=()=>{location.hash=rec().id};
+$('#reset').onclick=()=>ov(`<h2>Effacer la partie ?</h2><p>Toute ta progression, tes étoiles et ton XP seront perdus.</p><div class="ovb"><button class="btn ghost" data-f data-x type="button">Annuler</button><button class="btn" data-x type="button" id="yes">Effacer</button></div>`,{wire:p=>p.querySelector('#yes').addEventListener('click',()=>{S={xp:0,done:{},q:{},ch:{},tried:{},snd:S.snd,bd:{}};save();hud();route()})});
+$('#mas').innerHTML=mascot(7);$('#lxl').innerHTML=bi('book',4);
+$('#how').innerHTML=[[mascot(3),'Briefing','Chaque niveau commence par « En clair » : l\'idée expliquée sans jargon, puis la leçon.'],[coin(5),'Quêtes','Manipule le graphique. Chaque quête accomplie rapporte de l\'XP et des étoiles.'],[monster('var(--r)',4),'Boss','Le quiz est un boss : chaque bonne réponse lui retire un point de vie.']].map(x=>`<div>${x[0]}<h3>${x[1]}</h3><p>${x[2]}</p></div>`).join('');
+sndUI();hud();route();
+}
+
+</script>
+</body>
+</html>
